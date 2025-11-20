@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Equilife — Iniciar sesión</title>
+  <meta name="description" content="Accede a tu cuenta de Equilife." />
+  <link rel="icon" href="../image/logo.png" type="image" />  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../main.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body class="bg-fondo">
+  <div class="wrap">
+    <div class="card">
+      <div class="topline">
+        <a class="logo" href="../index.html" title="Inicio">🏠 Equilife</a>
+        <div id="alert-info" class="alert-info">Haz clic en “Equilife” arriba para regresar a la página principal.</div>
+        <div class="auth">¿No tienes cuenta? <a href="registro.html">Regístrate</a></div>
+      </div>
+
+      <div class="grid">
+        <aside class="left">
+          <div class="panel">
+            <img class="panel-img" src="https://psicolaria.com/wp-content/uploads/2022/10/shutterstock_2139854935-1024x731.jpg" alt="Ilustración de bienestar y calma" />
+            <div class="panel-overlay"></div>
+          </div>
+        </aside>
+
+        <main class="right">
+          <h1>Inicia sesión</h1>
+
+          <!-- Envío real al backend -->
+        <form id="login-form">
+          <label class="field">
+            <span>Correo</span>
+            <input type="email" id="email" required />
+          </label>
+
+            <label class="field pass">
+              <span>Contraseña</span>
+              <input type="password" id="password" name="contraseña" autocomplete="current-password" required minlength="6">
+              <button class="toggle" type="button" data-for="password" aria-label="Mostrar contraseña">👁</button>
+            </label>
+
+            <div class="row-aux">
+              <label class="remember">
+                <input type="checkbox" id="remember" name="remember">
+                <span>Recordarme</span>
+              </label>
+              <a class="forgot" href="#" title="Recuperar contraseña">¿Olvidaste tu contraseña?</a>
+            </div>
+
+          <div class="oauth">
+          <a class="oauth-btn google" id="btn-google" href="#">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.6 32.6 29.3 36 24 36 17.4 36 12 30.6 12 24S17.4 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c10 0 19-7.3 19-20 0-1.2-.1-2.1-.4-3.5z"/>
+                <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.4 16.3 18.8 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4c-7.7 0-14.3 4.3-17.7 10.7z"/>
+                <path fill="#4CAF50" d="M24 44c5.2 0 10.1-2 13.6-5.4L31.6 33c-2.1 1.6-4.8 2.6-7.6 2.6-5.3 0-9.8-3.4-11.4-8.1l-6.6 5.1C9.6 39.6 16.2 44 24 44z"/>
+                <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1.3 3.8-5.1 6.5-9.3 6.5-5.3 0-9.8-3.4-11.4-8.1l-6.6 5.1C9.6 39.6 16.2 44 24 44c10 0 19-7.3 19-20 0-1.2-.1-2.1-.4-3.5z"/></svg>
+              Continuar con Google
+            </a>
+
+          </div>
+            <button type="submit" class="btn btn--block">Entrar</button>
+          </form>
+        </main>
+      </div>
+    </div>
+  </div>
+  
+
+  <script>
+    // Mostrar/ocultar contraseña
+    document.querySelectorAll('.toggle').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.getAttribute('data-for');
+        const input = document.getElementById(id);
+        if(!input) return;
+        input.type = input.type === 'password' ? 'text' : 'password';
+      });
+    });
+        // Ocultar banner informativo
+    document.addEventListener("DOMContentLoaded", () => {
+      const alert = document.getElementById("alert-info");
+      if (alert) {
+        setTimeout(() => {
+          alert.classList.add("hidden");
+        }, 5000);
+      }
+    });
+
+  </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { 
+  getAuth, 
+  signInWithEmailAndPassword, 
+  GoogleAuthProvider, 
+  signInWithPopup 
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import { 
+  getFirestore, 
+  doc, 
+  getDoc 
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+// Configuración Firebase
+const firebaseConfig = {
+  apiKey: "AIzaSyCTkIHwAd-Pyj6AEM9Hckyf7QpzqJuPqSQ",
+  authDomain: "equilife-66641.firebaseapp.com",
+  projectId: "equilife-66641",
+  storageBucket: "equilife-66641.appspot.com",
+  messagingSenderId: "672714055805",
+  appId: "1:672714055805:web:abc123def456ghi789"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// 🔹 Verificación en Firestore
+async function verificarUsuario(user) {
+  const ref = doc(db, "usuarios", user.uid);
+  const snap = await getDoc(ref);
+
+  if (snap.exists()) {
+    alert("Bienvenido " + (user.displayName || user.email));
+    location.href = "../equilife/usuario.html";
+  } else {
+    alert("Tu cuenta existe en Auth pero no en la base de datos. Completa tu registro.");
+    location.href = "registro.html";
+  }
+}
+
+// 🔹 Login con correo y contraseña
+const form = document.getElementById("login-form");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    const { user } = await signInWithEmailAndPassword(auth, email, password);
+    await verificarUsuario(user);
+  } catch (err) {
+    if (err.code === "auth/wrong-password") {
+      alert("Contraseña incorrecta");
+    } else if (err.code === "auth/user-not-found") {
+      alert("No existe una cuenta con este correo");
+    } else {
+      alert("Error: " + err.message);
+    }
+  }
+});
+
+// 🔹 Login con Google (solo si ya existe en Firestore)
+// 🔹 Login con Google (solo si ya existe en Firestore)
+document.getElementById("btn-google").addEventListener("click", async (e) => {
+  e.preventDefault();
+  try {
+    const provider = new GoogleAuthProvider();
+    const { user } = await signInWithPopup(auth, provider);
+
+    // Verificar si existe en Firestore
+    const ref = doc(db, "usuarios", user.uid);
+    const snap = await getDoc(ref);
+
+    if (snap.exists()) {
+      // Usuario válido → entra
+      alert("Bienvenido " + (user.displayName || user.email));
+      location.href = "../equilife/usuario.html";
+    } else {
+      // El usuario se creó en Auth, pero no está registrado en Firestore
+      alert("Esta cuenta de Google no está registrada. Completa tu registro.");
+
+      // Guardamos datos básicos en localStorage
+      localStorage.setItem("prefill_nombre", user.displayName?.split(" ")[0] || "");
+      localStorage.setItem("prefill_apellido", user.displayName?.split(" ").slice(1).join(" ") || "");
+      localStorage.setItem("prefill_email", user.email);
+
+      await auth.signOut(); // 🔒 cerramos sesión
+      location.href = "registro.html";
+    }
+
+  } catch (err) {
+    alert("Error con Google: " + err.message);
+  }
+});
+
+</script>
+
+
+ </body>
+</html>

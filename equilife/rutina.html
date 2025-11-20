@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Equilife - Mi rutina</title>
+    <link rel="icon" href="../image/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="rutina.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+  </head>
+  <body class="bg-fondo">
+    <!-- ===== NAVBAR ===== -->
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="../equilife/usuario.html">🏠 Equilife</a>
+        <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('menu-open')">☰</button>
+        <nav class="menu">
+          <a href="seguimiento.html">Seguimiento</a>
+          <a href="rutina.html" class="active" aria-current="page">Mi rutina</a>
+          <a href="recursos.html">Recursos</a>
+          <a href="resumen.html">Resumen</a>
+          <a id="logout" class="btn btn--light" href="../registro/logout.html">Cerrar sesión</a>
+        </nav>
+      </div>
+    </header>
+    <!-- ===== CUERPO PRINCIPAL ===== -->
+    <main class="container">
+      <section class="title">
+        <h2 class="mark">CRONOGRAMA DE ACTIVIDADES DIARIAS</h2>
+        <div class="meta">
+          <input id="user" type="text" placeholder="Usuario" readonly />
+          <input id="when" type="text" placeholder="Selecciona una fecha" />
+        </div>
+      </section>
+      <div class="layout">
+        <!-- ===== SECCIÓN HORARIO ===== -->
+        <section class="card horario">
+          <div class="header">
+            <h3>Horario</h3>
+            <div class="controls">
+              <button id="verHorario" class="ver-horario">👁 Ver horario actual</button>
+              <span id="eraseChip" class="eraser" title="Borrar">
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 12l6-6h6l6 6-6 6H9z" fill="#000" opacity=".6"/>
+                </svg>Goma
+              </span>
+              <button id="save" class="primary">Guardar</button>
+              <button id="clear" class="ghost">Limpiar</button>
+            </div>
+          </div>
+          <div class="grid" id="table"></div>
+          <!-- === MENÚ FLOTANTE PARA ACTIVIDADES === -->
+          <div id="activityMenu" class="activity-menu">
+            <input type="text" id="activityName" placeholder="Nombre de actividad">
+            <select id="activityColor">
+              <option value="#F9CADA">Rosa pastel</option>
+              <option value="#C6B8F9">Lavanda</option>
+              <option value="#BFE6FF">Celeste hielo</option>
+              <option value="#C7F7DF">Verde menta</option>
+              <option value="#FFD8B5">Melón claro</option>
+              <option value="#FFF2B3">Amarillo suave</option>
+              <option value="#FFB3AB">Coral pastel</option>
+              <option value="#B5C8FF">Azul suave</option>
+              <option value="#E3D1FF">Lila claro</option>
+              <option value="#D4FFF2">Verde agua</option>
+              <option value="#FFE3CC">Durazno</option>
+              <option value="#E8E8E8">Gris suave</option>
+            </select>
+
+            <div class="menu-buttons">
+              <button id="saveActivity" class="btn-save">Guardar</button>
+              <button id="cancelActivity" class="btn-cancel">Cancelar</button>
+            </div>
+          </div>
+
+          <div id="legend" class="legend"></div>
+        </section>
+        <!-- ===== PANEL DE ACTIVIDADES ===== -->
+        <aside class="card actividades">
+          <div class="head"><h3>Actividades</h3></div>
+          <!-- Formulario para agregar nueva actividad -->
+           <div class="add">
+            <strong>Agregar actividad</strong>
+            <input id="newName" placeholder="Nombre de la actividad" />
+            <select id="newColor">
+              <option value="#F9CADA">Rosa pastel</option>
+              <option value="#C6B8F9">Lavanda</option>
+              <option value="#BFE6FF">Celeste hielo</option>
+              <option value="#C7F7DF">Verde menta</option>
+              <option value="#FFD8B5">Melón claro</option>
+              <option value="#FFF2B3">Amarillo suave</option>
+              <option value="#FFB3AB">Coral pastel</option>
+              <option value="#B5C8FF">Azul suave</option>
+              <option value="#E3D1FF">Lila claro</option>
+              <option value="#D4FFF2">Verde agua</option>
+              <option value="#FFE3CC">Durazno</option>
+              <option value="#E8E8E8">Gris suave</option>
+            </select>
+
+            <button id="addAct" class="btn--light">Añadir</button>
+          </div>
+          <!-- Lista de actividades guardadas -->
+          <div class="section">
+            <h4>Mis actividades</h4>
+            <div id="listaActividades" class="lista-actividades"></div>
+          </div>
+          <!-- Recordatorios del día -->
+          <div class="section">
+            <h4>Recordatorios de hoy</h4>
+            <div id="recordatoriosHoy" class="recordatorios"></div>
+          </div>
+          <!-- Racha semanal -->
+          <div class="section">
+            <h4>Racha semanal 🔥</h4>
+            <div id="rachaSemanal" class="racha"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <!-- ===== MODALES ===== -->
+    <div id="weeklyModal" class="modal">
+      <div class="modal-content">
+        <h3>Configurar horario semanal</h3>
+        <p>Define inicio y fin de cada día</p>
+        <div class="grid-days">
+          <div class="day-row" data-day="lun"><label>Lunes</label><input type="time" value="05:00"><input type="time" value="23:00"></div>
+          <div class="day-row" data-day="mar"><label>Martes</label><input type="time" value="05:00"><input type="time" value="23:00"></div>
+          <div class="day-row" data-day="mie"><label>Miércoles</label><input type="time" value="05:00"><input type="time" value="23:00"></div>
+          <div class="day-row" data-day="jue"><label>Jueves</label><input type="time" value="05:00"><input type="time" value="23:00"></div>
+          <div class="day-row" data-day="vie"><label>Viernes</label><input type="time" value="05:00"><input type="time" value="23:00"></div>
+          <div class="day-row" data-day="sab"><label>Sábado</label><input type="time" value="07:00"><input type="time" value="23:00"></div>
+          <div class="day-row" data-day="dom"><label>Domingo</label><input type="time" value="08:00"><input type="time" value="22:00"></div>
+        </div>
+        <div class="modal-buttons">
+          <button id="saveWeekly" class="btn--save">Guardar</button>
+          <button id="closeWeekly" class="btn--light">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <div id="modalModificarDia" class="modal">
+      <div class="modal-content">
+        <h3>Modificar horario de día</h3>
+        <p id="diaModificarLabel"></p>
+
+        <label>Inicio:</label>
+        <input type="time" id="horaInicioDia">
+
+        <label>Fin:</label>
+        <input type="time" id="horaFinDia">
+
+        <div class="modal-buttons">
+          <button id="guardarDiaMod" class="btn--save">Guardar</button>
+          <button id="cancelarDiaMod" class="btn--light">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MODAL RECORDATORIOS ===== -->
+    <div id="recordatorioModal">
+      <div class="modal-content">
+        <h3>Nuevo recordatorio</h3>
+        <p id="fechaSeleccionada" class="fecha-seleccionada"></p>
+        <label><input type="checkbox" id="todoDia"> Recordatorio todo el día</label>
+        <div id="horaRango">
+          <label>Inicio:</label>
+          <input type="time" id="horaInicio">
+          <label>Fin:</label>
+          <input type="time" id="horaFin">
+        </div>
+        <label>Repetición:</label>
+        <select id="repeticion">
+          <option value="none">No repetir</option>
+          <option value="daily">Diariamente</option>
+          <option value="weekly">Semanalmente</option>
+          <option value="monthly">Mensualmente</option>
+          <option value="yearly">Anualmente</option>
+        </select>
+        <label>Aviso previo:</label>
+        <select id="aviso">
+          <option value="0">Al inicio del evento</option>
+          <option value="5">5 minutos antes</option>
+          <option value="10">10 minutos antes</option>
+          <option value="15">15 minutos antes</option>
+          <option value="30">30 minutos antes</option>
+          <option value="60">1 hora antes</option>
+          <option value="1440">1 día antes</option>
+          <option value="2880">2 días antes</option>
+          <option value="10080">1 semana antes</option>
+        </select>
+        <label>Tipo de aviso:</label>
+        <select id="tipoAviso">
+          <option value="notificacion">Notificación</option>
+          <option value="alarma">Alarma sonora</option>
+        </select>
+        <textarea id="textoRecordatorio" placeholder="Escribe tu recordatorio..."></textarea>
+        <div class="modal-buttons">
+          <button id="guardarRecordatorio">Guardar</button>
+          <button id="cerrarRecordatorio">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <div id="previewModal" class="modal">
+      <div class="modal-content preview">
+        <h3>Horario actual</h3>
+        <table id="tablaPreview"></table>
+
+        <div class="modal-buttons">
+          <button id="descargarPDF" class="btn--save">Descargar PDF</button>
+          <button id="cerrarPreview" class="btn--light">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+  <!-- ===== FIREBASE & SCRIPT ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+<script type="module">
+  /************  IMPORTS FIREBASE  ************/
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    deleteDoc,
+    collection,
+    getDocs,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+  
+
+  /************  CONFIG & INIT  ************/
+  const firebaseConfig = {
+    apiKey: "AIzaSyCTkIHwAd-Pyj6AEM9Hckyf7QpzqJuPqSQ",
+    authDomain: "equilife-66641.firebaseapp.com",
+    projectId: "equilife-66641",
+    storageBucket: "equilife-66641.appspot.com",
+    messagingSenderId: "672714055805",
+    appId: "1:672714055805:web:abc123def456ghi789"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+
+  /************  DOM PRINCIPAL  ************/
+  const inputFecha = document.getElementById("when");
+  const modalRecordatorio = document.getElementById("recordatorioModal");
+  const fechaTxt = document.getElementById("fechaSeleccionada");
+  const textoRecordatorio = document.getElementById("textoRecordatorio");
+  const table = document.getElementById("table");
+  const activityMenu = document.getElementById("activityMenu");
+  const nameInput = document.getElementById("activityName");
+  const colorSelect = document.getElementById("activityColor");
+  const btnSaveActivity = document.getElementById("saveActivity");
+  const btnCancelActivity = document.getElementById("cancelActivity");
+  const toastEl = document.getElementById("toast");
+  const recordatoriosHoyCont = document.getElementById("recordatoriosHoy");
+  const rachaSemanalCont = document.getElementById("rachaSemanal");
+  const listaActividadesCont = document.getElementById("listaActividades");
+
+  /************  ESTADO GLOBAL  ************/
+  let currentUser = null;
+  let eventos = {};
+  let reminderTimer = null;
+  let fp = null;
+
+  let catalogo = [];
+  let modoAplicar = null;
+
+  let startCell = null;
+  let endCell = null;
+  let selecting = false;
+
+  let horarioUsuario = JSON.parse(localStorage.getItem("horarioUsuario") || "{}");
+  const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+  const diasMap = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"];
+
+  /************  TOAST SIMPLE  ************/
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    setTimeout(() => toastEl.classList.remove("show"), 3000);
+  }
+
+  /************  CAMPANITAS DEL CALENDARIO  ************/
+  function actualizarCampanitas() {
+    if (!fp) return;
+
+    const evs = JSON.parse(localStorage.getItem("eventosRutina") || "{}");
+
+    document.querySelectorAll(".flatpickr-day").forEach(dayElem => {
+      const fecha = dayElem.dataset.fecha;
+
+      // Limpia iconos previos
+      dayElem.querySelectorAll(".bell-icon").forEach(b => b.remove());
+
+      if (fecha && evs[fecha]) {
+        const icon = document.createElement("span");
+        icon.textContent = "🔔";
+        icon.classList.add("bell-icon");
+        icon.style.position = "absolute";
+        icon.style.bottom = "3px";
+        icon.style.right = "3px";
+        icon.style.fontSize = "0.8em";
+        dayElem.style.position = "relative";
+        dayElem.appendChild(icon);
+      }
+    });
+  }
+
+  function animarRachaUI(valor) {
+  if (!rachaSemanalCont) return;
+
+  rachaSemanalCont.innerHTML = `
+    <div class="racha-box">
+      🔥 <span class="racha-num">${valor}</span> días seguidos
+    </div>
+  `;
+
+  const box = rachaSemanalCont.querySelector(".racha-box");
+  box.style.animation = "pop 0.6s ease";
+
+  setTimeout(() => {
+    box.style.animation = "";
+  }, 600);
+}
+
+
+  /************  GUARDAR ACTIVIDAD DESDE CATÁLOGO EN FIRESTORE  ************/
+  async function guardarActividadFirestoreDesdeCatalogo(actividad, celda) {
+    if (!currentUser) return;
+
+    const uid = currentUser.uid;
+    const hoy = new Date();
+    const año = hoy.getFullYear();
+
+    const semana = Math.ceil(
+      (((hoy - new Date(año, 0, 1)) / 86400000) + new Date(año, 0, 1).getDay() + 1) / 7
+    );
+    const semanaId = `semana-${año}-${semana}`;
+
+    const semanaRef = collection(
+      db,
+      "usuarios",
+      uid,
+      "rutina",
+      "mainDoc",
+      "semanas",
+      semanaId,
+      "bloques"
+    );
+    const bloqueId = `bloque-${actividad.nombre}-${Date.now()}`;
+
+    await setDoc(doc(semanaRef, bloqueId), {
+      nombre: actividad.nombre,
+      color: actividad.color,
+      horas: [
+        {
+          hora: celda.dataset.hora,
+          dia: celda.dataset.dia
+        }
+      ],
+      fecha: hoy.toISOString().split("T")[0]
+    });
+  }
+
+  /************  RENDER CATÁLOGO ACTIVIDADES  ************/
+  function renderCatalogo() {
+    if (!listaActividadesCont) return;
+    listaActividadesCont.innerHTML = "";
+
+    if (catalogo.length === 0) {
+      listaActividadesCont.innerHTML = "<p class='vacio'>Sin actividades guardadas</p>";
+      return;
+    }
+
+    catalogo.forEach((a, i) => {
+      const div = document.createElement("div");
+      div.className = "item-act";
+      div.innerHTML = `
+        <span class="color" style="background:${a.color}"></span>
+        <span class="nombre">${a.nombre}</span>
+        <button class="del">🗑️</button>
+      `;
+
+      // Eliminar del catálogo
+      div.querySelector(".del").onclick = async () => {
+        catalogo.splice(i, 1);
+        localStorage.setItem("catalogoActividades", JSON.stringify(catalogo));
+        renderCatalogo();
+
+        if (currentUser) {
+          const colRef = collection(
+            db,
+            "usuarios",
+            currentUser.uid,
+            "rutina",
+            "mainDoc",
+            "catalogo"
+          );
+          const snap = await getDocs(colRef);
+          for (const docSnap of snap.docs) {
+            const data = docSnap.data();
+            if (data.nombre === a.nombre && data.color === a.color) {
+              await deleteDoc(docSnap.ref);
+            }
+          }
+        }
+      };
+
+      // Aplicar actividad a una celda del planner
+      div.querySelector(".nombre").onclick = () => {
+        if (!table) return;
+
+        showToast(`Seleccionada: ${a.nombre} — haz clic en una celda`);
+
+        modoAplicar = a;
+
+        const handler = async e => {
+          const celda = e.target;
+          if (!celda.classList.contains("celda") || celda.classList.contains("grisada")) return;
+
+          celda.style.background = a.color;
+          celda.textContent = a.nombre;
+          autoGuardar();
+
+
+          await guardarActividadFirestoreDesdeCatalogo(a, celda);
+
+          modoAplicar = null;
+          table.removeEventListener("click", handler);
+        };
+
+        table.addEventListener("click", handler);
+
+        // Cancelación automática si no se usó
+        setTimeout(() => {
+          if (modoAplicar === a) {
+            modoAplicar = null;
+            table.removeEventListener("click", handler);
+          }
+        }, 5000);
+      };
+
+      listaActividadesCont.appendChild(div);
+    });
+
+    console.log("🎨 Renderizado catálogo con", catalogo.length, "actividades");
+  }
+
+  /************  CARGAR CATÁLOGO (LOCAL + FIRESTORE)  ************/
+  async function cargarCatalogo() {
+    catalogo = [];
+
+    // Local primero
+    const local = JSON.parse(localStorage.getItem("catalogoActividades") || "[]");
+    if (local.length > 0) catalogo = local;
+
+    // Firestore después (si hay usuario)
+    if (currentUser) {
+      const colRef = collection(
+        db,
+        "usuarios",
+        currentUser.uid,
+        "rutina",
+        "mainDoc",
+        "catalogo"
+      );
+      const snap = await getDocs(colRef);
+      const datos = [];
+      snap.forEach(d => datos.push(d.data()));
+
+      if (datos.length > 0) {
+        catalogo = datos;
+        localStorage.setItem("catalogoActividades", JSON.stringify(catalogo));
+      }
+    }
+
+    console.log("🧭 Catálogo cargado:", catalogo);
+    renderCatalogo();
+  }
+
+  /************  RECORDATORIOS DE HOY  ************/
+  function renderRecordatoriosHoy() {
+    if (!recordatoriosHoyCont) return;
+
+    const evs = JSON.parse(localStorage.getItem("eventosRutina") || "{}");
+    const hoy = new Date();
+    const hoyStr = `${hoy.getDate().toString().padStart(2, "0")}/${(hoy.getMonth() + 1)
+      .toString()
+      .padStart(2, "0")}/${hoy.getFullYear()}`;
+
+    let lista = evs[hoyStr] || [];
+
+    if (lista.length === 0) {
+      recordatoriosHoyCont.innerHTML = "<p class='vacio'>Sin recordatorios hoy 🌿</p>";
+      return;
+    }
+
+    // Ordenar por hora
+    lista = lista.sort((a, b) => (a.horaInicio || "").localeCompare(b.horaInicio || ""));
+
+    recordatoriosHoyCont.innerHTML = lista
+      .map(
+        r => `
+        <div class="rec-item">
+          🔔 ${r.texto}
+          ${r.horaInicio ? `<span class="hora">(${r.horaInicio})</span>` : ""}
+          <button class="delRec" data-id="${r.id}" data-fecha="${hoyStr}">🗑️</button>
+        </div>
+      `
+      )
+      .join("");
+
+    recordatoriosHoyCont.querySelectorAll(".delRec").forEach(btn => {
+      btn.onclick = async () => {
+        const id = btn.dataset.id;
+        const fecha = btn.dataset.fecha;
+
+        // Eliminar de estructura en memoria
+        eventos[fecha] = (eventos[fecha] || []).filter(x => x.id !== id);
+        if (eventos[fecha].length === 0) delete eventos[fecha];
+        localStorage.setItem("eventosRutina", JSON.stringify(eventos));
+
+        // Eliminar de Firestore
+        const colRef = collection(
+          db,
+          "usuarios",
+          currentUser.uid,
+          "rutina",
+          "datos",
+          "recordatorios"
+        );
+        await deleteDoc(doc(colRef, id));
+
+        showToast("Recordatorio eliminado ❌");
+        renderRecordatoriosHoy();
+        if (fp) {
+          fp.redraw();
+          actualizarCampanitas();
+        }
+      };
+    });
+  }
+
+  /************  MODAL RECORDATORIO CUMPLIDO  ************/
+  function mostrarModalRecordatorioCumplido(texto, hora) {
+    const modal = document.createElement("div");
+    modal.className = "modal-alerta";
+    modal.innerHTML = `
+      <div class="contenido-alerta">
+        <h3>🕒 Recordatorio ${hora}</h3>
+        <p>${texto}</p>
+        <button class="cerrar-alerta">OK</button>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    modal.querySelector(".cerrar-alerta").onclick = () => modal.remove();
+  }
+
+  /************  MARCAR CELDA EN PLANNER  ************/
+  function marcarCeldaCumplida(hora) {
+    if (!table) return;
+    const celdas = table.querySelectorAll(`.celda[data-hora="${hora}"]`);
+    celdas.forEach(c => {
+      c.style.outline = "3px solid #4caf50";
+      c.style.outlineOffset = "-2px";
+    });
+  }
+
+  /************  RACHA SEMANAL  ************/
+  async function renderRachaSemanal() {
+    if (!currentUser || !rachaSemanalCont) return;
+
+    const uid = currentUser.uid;
+    const semanasRef = collection(doc(db, "usuarios", uid, "rutina", "mainDoc"), "semanas");
+    const semanasSnap = await getDocs(semanasRef);
+
+    if (semanasSnap.empty) {
+      rachaSemanalCont.innerHTML = "<p class='vacio'>Aún sin actividades</p>";
+      return;
+    }
+
+    const semanas = semanasSnap.docs.map(d => d.id).sort();
+    const ultimaSemana = semanas[semanas.length - 1];
+
+    const semanaRef = doc(semanasRef, ultimaSemana);
+    const bloquesRef = collection(semanaRef, "bloques");
+    const bloquesSnap = await getDocs(bloquesRef);
+    const conteo = {};
+
+    bloquesSnap.forEach(b => {
+      const data = b.data();
+      if (!conteo[data.nombre]) conteo[data.nombre] = 0;
+      conteo[data.nombre]++;
+    });
+
+    const top = Object.entries(conteo)
+      .sort((a, b) => b[1] - a[1])
+      .map(([n, c]) => `<div class="racha-item">${n} → ${c} bloques</div>`)
+      .join("");
+
+    rachaSemanalCont.innerHTML = top || "<p class='vacio'>Sin rachas detectadas</p>";
+  }
+
+  /************  ELIMINAR COMPLETAMENTE UNA SEMANA (OPTIMIZADO)  ************/
+  async function eliminarSemanaCompleta(semanasRef, semanaId) {
+    const semanaDocRef = doc(semanasRef, semanaId);
+    const bloquesRef = collection(semanaDocRef, "bloques");
+    const bloquesSnap = await getDocs(bloquesRef);
+
+    for (const bloque of bloquesSnap.docs) {
+      await deleteDoc(bloque.ref);
+    }
+    await deleteDoc(semanaDocRef);
+    console.log("🧹 Semana completa eliminada:", semanaId);
+  }
+
+  /************  MODAL RECORDATORIO (CREAR / EDITAR)  ************/
+  function abrirModalRecordatorio(fechaSel) {
+    if (!currentUser) {
+      showToast("Debes iniciar sesión ⚠️");
+      return;
+    }
+    if (!modalRecordatorio) return;
+
+    modalRecordatorio.classList.add("show");
+    if (fechaTxt) fechaTxt.textContent = `📆 ${fechaSel}`;
+
+    const existentes = eventos[fechaSel] || [];
+    if (textoRecordatorio) {
+      textoRecordatorio.value = existentes.map(r => r.texto).join("\n");
+    }
+
+    const fechaSafe = fechaSel.replaceAll("/", "-");
+    const colRef = collection(
+      db,
+      "usuarios",
+      currentUser.uid,
+      "rutina",
+      "datos",
+      "recordatorios"
+    );
+
+    const btnGuardar = document.getElementById("guardarRecordatorio");
+    const btnCerrar = document.getElementById("cerrarRecordatorio");
+
+    if (btnGuardar) {
+      btnGuardar.onclick = async () => {
+        if (!textoRecordatorio) return;
+
+        const lineas = textoRecordatorio.value
+          .split("\n")
+          .map(t => t.trim())
+          .filter(t => t.length > 0);
+
+        eventos[fechaSel] = [];
+
+        const snap = await getDocs(colRef);
+        for (const d of snap.docs) {
+          if (d.data().fecha === fechaSel) await deleteDoc(d.ref);
+        }
+
+        if (lineas.length === 0) {
+          delete eventos[fechaSel];
+          localStorage.setItem("eventosRutina", JSON.stringify(eventos));
+          showToast("Recordatorios eliminados ❌");
+          modalRecordatorio.classList.remove("show");
+          renderRecorditoriosYCalendario();
+          return;
+        }
+
+        const todoDia = document.getElementById("todoDia")?.checked || false;
+        const horaInicioEl = document.getElementById("horaInicio");
+        const horaFinEl = document.getElementById("horaFin");
+        const repeticionEl = document.getElementById("repeticion");
+        const avisoEl = document.getElementById("aviso");
+        const tipoAvisoEl = document.getElementById("tipoAviso");
+
+        for (const textoRec of lineas) {
+          const id = `${fechaSafe}-${crypto.randomUUID()}`;
+
+          const nuevo = {
+            id,
+            fecha: fechaSel,
+            texto: textoRec,
+            todoDia,
+            horaInicio: todoDia ? "" : (horaInicioEl?.value || ""),
+            horaFin: todoDia ? "" : (horaFinEl?.value || ""),
+            repeticion: repeticionEl?.value || "none",
+            aviso: parseInt(avisoEl?.value || "0"),
+            tipoAviso: tipoAvisoEl?.value || "notificacion"
+          };
+
+          eventos[fechaSel].push(nuevo);
+          await setDoc(doc(colRef, id), nuevo);
+        }
+
+        localStorage.setItem("eventosRutina", JSON.stringify(eventos));
+
+        showToast("Recordatorios guardados ☁️");
+        modalRecordatorio.classList.remove("show");
+        renderRecorditoriosYCalendario();
+      };
+    }
+
+    if (btnCerrar) {
+      btnCerrar.onclick = () => {
+        modalRecordatorio.classList.remove("show");
+        showToast("Sin cambios 🌿");
+      };
+    }
+  }
+
+  function renderRecorditoriosYCalendario() {
+    renderRecordatoriosHoy();
+    if (fp) {
+      fp.redraw();
+      actualizarCampanitas();
+    }
+  }
+
+  /************  PLANNER SEMANAL  ************/
+  function generarPlannerSemanal() {
+    if (!table) return;
+
+    table.innerHTML = "";
+    table.classList.add("planner-semanal");
+
+    let minHora = 24;
+    let maxHora = 0;
+
+    for (const d of Object.values(horarioUsuario)) {
+      if (!d) continue;
+      const ini = parseInt(d.inicio.split(":")[0]);
+      const fin = parseInt(d.fin.split(":")[0]);
+      if (ini < minHora) minHora = ini;
+      if (fin > maxHora) maxHora = fin;
+    }
+    if (minHora === 24) {
+      minHora = 6;
+      maxHora = 22;
+    }
+
+    const header = document.createElement("div");
+    header.className = "fila header";
+    header.innerHTML =
+      `<div class="col hora">Hora</div>` +
+      diasSemana.map(d => `<div class="col dia">${d}</div>`).join("");
+    table.appendChild(header);
+
+    for (let h = minHora; h <= maxHora; h++) {
+      const fila = document.createElement("div");
+      fila.className = "fila";
+
+      const horaCol = document.createElement("div");
+      horaCol.className = "col hora";
+      horaCol.textContent = `${h.toString().padStart(2, "0")}:00`;
+      fila.appendChild(horaCol);
+
+      diasMap.forEach(d => {
+        const celda = document.createElement("div");
+        celda.className = "col celda";
+        celda.dataset.dia = d;
+        celda.dataset.hora = `${h}:00`;
+
+        const dia = horarioUsuario[d];
+        if (dia) {
+          const hi = parseInt(dia.inicio.split(":")[0]);
+          const hf = parseInt(dia.fin.split(":")[0]);
+          if (h < hi || h > hf) {
+            celda.classList.add("grisada");
+            celda.style.opacity = "0.25";
+            celda.style.backgroundColor = "#f3f3f3";
+          }
+        }
+
+        fila.appendChild(celda);
+      });
+
+      table.appendChild(fila);
+    }
+    // 🔥 Restaurar actividades previamente guardadas
+    cargarPlanner();
+
+  }
+
+  window.addEventListener("horarioActualizado", () => {
+    horarioUsuario = JSON.parse(localStorage.getItem("horarioUsuario") || "{}");
+    generarPlannerSemanal();
+  });
+
+  /************  SELECCIÓN DE CELDAS (MENÚ FLOTANTE)  ************/
+  if (table) {
+    table.addEventListener("mousedown", e => {
+      if (e.target.classList.contains("celda") && !e.target.classList.contains("grisada")) {
+        selecting = true;
+        startCell = e.target;
+        e.target.classList.add("selected");
+      }
+    });
+
+    table.addEventListener("mouseover", e => {
+      if (
+        selecting &&
+        e.target.classList.contains("celda") &&
+        !e.target.classList.contains("grisada")
+      ) {
+        e.target.classList.add("selected");
+        endCell = e.target;
+      }
+    });
+  }
+
+  document.addEventListener("mouseup", () => {
+    if (selecting && startCell && activityMenu) {
+      selecting = false;
+      const rect = startCell.getBoundingClientRect();
+      activityMenu.style.top = `${rect.top + window.scrollY + 30}px`;
+      activityMenu.style.left = `${rect.left + window.scrollX + 50}px`;
+      activityMenu.classList.add("show");
+      nameInput?.focus();
+    }
+  });
+
+  if (btnCancelActivity) {
+    btnCancelActivity.onclick = () => {
+      document.querySelectorAll(".celda.selected").forEach(c => c.classList.remove("selected"));
+      activityMenu?.classList.remove("show");
+    };
+  }
+
+  /************  GUARDAR ACTIVIDAD DESDE MENÚ FLOTANTE  ************/
+  if (btnSaveActivity) {
+    btnSaveActivity.onclick = async () => {
+      const name = (nameInput?.value || "").trim();
+      const color = colorSelect?.value || "#f8b6c9";
+      if (!name) return showToast("Escribe un nombre");
+
+      if (!table) return;
+      const selected = [...table.querySelectorAll(".celda.selected")];
+
+      selected.forEach(c => {
+        c.style.background = color;
+        c.textContent = name;
+        c.classList.remove("selected");
+      });
+      autoGuardar();
+
+      activityMenu?.classList.remove("show");
+      if (nameInput) nameInput.value = "";
+
+      if (!currentUser) return;
+
+      const uid = currentUser.uid;
+      const hoy = new Date();
+      const año = hoy.getFullYear();
+      const semana = Math.ceil(
+        (((hoy - new Date(año, 0, 1)) / 86400000) + new Date(año, 0, 1).getDay() + 1) / 7
+      );
+      const semanaId = `semana-${año}-${semana}`;
+
+      const semanasRef = collection(doc(db, "usuarios", uid, "rutina", "mainDoc"), "semanas");
+
+      // Mantener solo 4 semanas más recientes
+      const semanasSnap = await getDocs(semanasRef);
+      const semanas = semanasSnap.docs
+        .map(d => {
+          const [_, yearStr, weekStr] = d.id.split("-");
+          return {
+            id: d.id,
+            year: parseInt(yearStr),
+            num: parseInt(weekStr)
+          };
+        })
+        .sort((a, b) => (a.year - b.year) || (a.num - b.num));
+
+      if (semanas.length > 4) {
+        const eliminar = semanas.slice(0, semanas.length - 4);
+        for (const s of eliminar) {
+          await eliminarSemanaCompleta(semanasRef, s.id);
+        }
+      }
+
+      const semanaRef = collection(semanasRef, semanaId, "bloques");
+      const bloqueId = `bloque-${name}-${Date.now()}`;
+
+      await setDoc(doc(semanaRef, bloqueId), {
+        nombre: name,
+        color,
+        horas: selected.map(c => ({
+          hora: c.dataset.hora,
+          dia: c.dataset.dia
+        })),
+        fecha: hoy.toISOString().split("T")[0]
+      });
+
+      showToast("Actividad guardada ☁️");
+      await renderRachaSemanal();
+    };
+  }
+
+  function autoGuardar() {
+    guardarPlanner();
+  }
+
+  /************  GUARDAR PLANNER COMPLETO  ************/
+    function guardarPlanner() {
+      const data = [];
+
+      document.querySelectorAll(".celda").forEach(c => {
+        const nombre = c.textContent.trim();
+        const color = c.style.backgroundColor;
+        const hora = c.dataset.hora;
+        const dia = c.dataset.dia;
+
+        if (nombre) {
+          data.push({
+            dia,
+            hora,
+            nombre,
+            color
+          });
+        }
+      });
+
+      localStorage.setItem("plannerGuardado", JSON.stringify(data));
+      showToast("Tu horario fue guardado exitosamente ☁️");
+    }
+
+    /************  CARGAR PLANNER GUARDADO  ************/
+    function cargarPlanner() {
+      const data = JSON.parse(localStorage.getItem("plannerGuardado") || "[]");
+
+      if (data.length === 0) return;
+
+      data.forEach(item => {
+        const celda = document.querySelector(
+          `.celda[data-dia="${item.dia}"][data-hora="${item.hora}"]`
+        );
+
+        if (celda) {
+          celda.textContent = item.nombre;
+          celda.style.backgroundColor = item.color;
+        }
+      });
+
+      console.log("🟢 Planner restaurado desde localStorage");
+    }
+
+
+  /************  ELIMINAR ACTIVIDAD DESDE LA GRILLA  ************/
+  if (table) {
+    table.addEventListener("click", async e => {
+      const celda = e.target;
+      if (modoAplicar) return;
+      if (!celda.classList.contains("celda") || celda.classList.contains("grisada")) return;
+
+      const nombreOriginal = celda.textContent.trim();
+      const horaOriginal = celda.dataset.hora;
+      if (!nombreOriginal) return;
+
+      if (!confirm(`¿Eliminar la actividad "${nombreOriginal}"?`)) return;
+
+      // Limpia visualmente
+      celda.textContent = "";
+      celda.style.backgroundColor = "";
+      autoGuardar();
+
+
+      if (!currentUser) return;
+
+      const uid = currentUser.uid;
+      const semanasRef = collection(doc(db, "usuarios", uid, "rutina", "mainDoc"), "semanas");
+      const semanasSnap = await getDocs(semanasRef);
+
+      let eliminado = false;
+
+      for (const semanaDoc of semanasSnap.docs) {
+        const semanaRef = doc(semanasRef, semanaDoc.id);
+        const bloquesRef = collection(semanaRef, "bloques");
+        const bloquesSnap = await getDocs(bloquesRef);
+
+        for (const bloque of bloquesSnap.docs) {
+          const data = bloque.data();
+          const match =
+            data.nombre === nombreOriginal &&
+            Array.isArray(data.horas) &&
+            data.horas.some(h => h.hora === horaOriginal);
+
+          if (match) {
+            await deleteDoc(bloque.ref);
+            eliminado = true;
+            console.log(`🗑️ Eliminado de Firestore: ${bloque.id} (${semanaDoc.id})`);
+            break;
+          }
+        }
+
+        if (eliminado) break;
+      }
+
+      if (eliminado) {
+        showToast(`Actividad "${nombreOriginal}" eliminada ☁️`);
+        await renderRachaSemanal();
+
+      } else {
+        showToast("No se encontró la actividad en Firestore ⚠️");
+      }
+    });
+  }
+
+  function abrirModalModificarDia(dia) {
+  const modal = document.getElementById("modalModificarDia");
+  const label = document.getElementById("diaModificarLabel");
+  const inicio = document.getElementById("horaInicioDia");
+  const fin = document.getElementById("horaFinDia");
+
+  label.textContent = `Día seleccionado: ${dia.toUpperCase()}`;
+
+  // cargar horario actual por si existe
+  const horario = JSON.parse(localStorage.getItem("horarioUsuario") || "{}");
+  if (horario[dia]) {
+    inicio.value = horario[dia].inicio;
+    fin.value = horario[dia].fin;
+  }
+
+  modal.classList.add("show");
+
+  document.getElementById("guardarDiaMod").onclick = () => {
+    if (!inicio.value || !fin.value) {
+      showToast("Debes ingresar inicio y fin ⚠️");
+      return;
+    }
+
+    // actualizar horarioUsuario local
+    horario[dia] = { inicio: inicio.value, fin: fin.value };
+    localStorage.setItem("horarioUsuario", JSON.stringify(horario));
+
+    modal.classList.remove("show");
+
+    // regenerar planner
+    window.dispatchEvent(new Event("horarioActualizado"));
+    showToast(`Horario del día ${dia.toUpperCase()} actualizado ☁️`);
+  };
+
+  document.getElementById("cancelarDiaMod").onclick = () => {
+    modal.classList.remove("show");
+  };
+}
+
+async function actualizarRacha() {
+  if (!currentUser) return;
+
+  const uid = currentUser.uid;
+  const hoy = new Date().toISOString().split("T")[0];
+
+  const rachaRef = doc(
+  db,
+  "usuarios",
+  currentUser.uid,
+  "rutina",
+  "mainDoc",
+  "datos",
+  "racha"
+);
+
+  const snap = await getDoc(rachaRef);
+
+  let rachaActual = 0;
+  let ultimaFecha = null;
+
+  if (snap.exists()) {
+    const data = snap.data();
+    rachaActual = data.rachaActual || 0;
+    ultimaFecha = data.fechaUltimoLogro;
+  }
+
+  // Si ya cumplió hoy → no volver a sumar
+  if (ultimaFecha === hoy) return;
+
+  // Calcular si ayer fue consecutivo
+  const ayer = new Date(Date.now() - 86400000).toISOString().split("T")[0];
+  if (ultimaFecha === ayer) {
+    rachaActual += 1;       // Racha consecutiva 🔥
+  } else {
+    rachaActual = 1;        // Reiniciar
+  }
+
+  await setDoc(rachaRef, {
+    rachaActual,
+    fechaUltimoLogro: hoy
+  });
+
+  animarRachaUI(rachaActual);
+}
+
+async function cargarRachaInicial() {
+  if (!currentUser) return;
+
+  const rachaRef = doc(
+  db,
+  "usuarios",
+  currentUser.uid,
+  "rutina",
+  "mainDoc",
+  "datos",
+  "racha"
+);
+
+  const snap = await getDoc(rachaRef);
+
+  if (!snap.exists()) {
+    rachaSemanalCont.innerHTML = "<p class='vacio'>Aún sin racha 🔥</p>";
+    return;
+  }
+
+  const data = snap.data();
+  animarRachaUI(data.rachaActual);
+}
+
+
+
+  /************  AUTENTICACIÓN Y CARGA INICIAL  ************/
+  onAuthStateChanged(auth, async user => {
+    if (!user) {
+      window.location.href = "../registro/login.html";
+      return;
+    }
+
+    currentUser = user;
+    console.log("✅ Usuario autenticado:", user.uid);
+    const uid = user.uid;
+
+    // Mostrar nombre/usuario
+    const inputUser = document.getElementById("user");
+    if (inputUser) inputUser.value = user.displayName || user.email;
+
+    /***** Cargar catálogo *****/
+    await cargarCatalogo();
+
+    /***** Botón agregar actividad catálogo *****/
+    const btnAddAct = document.getElementById("addAct");
+    const inputAct = document.getElementById("newName");
+    const colorAct = document.getElementById("newColor");
+
+    if (btnAddAct && inputAct && colorAct) {
+      btnAddAct.onclick = async () => {
+        const nombre = inputAct.value.trim();
+        const color = colorAct.value;
+        if (!nombre) return showToast("Escribe un nombre");
+
+        const nueva = { nombre, color };
+        catalogo.push(nueva);
+        localStorage.setItem("catalogoActividades", JSON.stringify(catalogo));
+        renderCatalogo();
+        inputAct.value = "";
+        showToast("Actividad guardada ☁️");
+
+        const id = `${nombre}-${Date.now()}`;
+        const ref = doc(
+          db,
+          "usuarios",
+          currentUser.uid,
+          "rutina",
+          "mainDoc",
+          "catalogo",
+          id
+        );
+        await setDoc(ref, nueva);
+        console.log("📤 Guardado en Firestore:", nueva);
+        await cargarCatalogo();
+      };
+    }
+
+    /***** Flatpickr *****/
+    if (inputFecha) {
+      fp = flatpickr(inputFecha, {
+        dateFormat: "d/m/Y",
+        locale: flatpickr.l10ns.es,
+        defaultDate: new Date(),
+        clickOpens: true,
+        allowInput: false,
+
+        // Cambio a onChange para mejor UX
+        onChange: (selectedDates, dateStr) => {
+          if (!selectedDates.length) return;
+          if (!localStorage.getItem("eventosRutina")) {
+            showToast("Cargando recordatorios… intenta de nuevo ☁️");
+            return;
+          }
+          abrirModalRecordatorio(dateStr);
+        },
+
+        onDayCreate: (selectedDates, dateStr, instance, dayElem) => {
+          const d = dayElem.dateObj;  // ESTA es la fecha real
+          const fecha = instance.formatDate(d, "d/m/Y");
+          
+          dayElem.dataset.fecha = fecha;
+          const evs = JSON.parse(localStorage.getItem("eventosRutina") || "{}");
+          if (evs[fecha]) {
+            const icon = document.createElement("span");
+            icon.textContent = "🔔";
+            icon.classList.add("bell-icon");
+            icon.style.position = "absolute";
+            icon.style.bottom = "3px";
+            icon.style.right = "3px";
+            icon.style.fontSize = "0.8em";
+            dayElem.style.position = "relative";
+            dayElem.appendChild(icon);
+          }
+        }
+      });
+      
+      fp.config.onMonthChange = fp.config.onMonthChange || [];
+      fp.config.onMonthChange.push(() => {
+        fp.redraw();
+        actualizarCampanitas();
+      });
+
+      fp.config.onYearChange = fp.config.onYearChange || [];
+      fp.config.onYearChange.push(() => {
+        fp.redraw();
+        actualizarCampanitas();
+      });
+    }
+
+    /***** Horario personalizado *****/
+    const horarioRef = doc(db, "usuarios", uid, "rutina", "horario");
+    const horarioSnap = await getDoc(horarioRef);
+    const weeklyModal = document.getElementById("weeklyModal");
+
+    if (!horarioSnap.exists()) {
+      if (weeklyModal) weeklyModal.classList.add("show");
+
+      const btnSaveWeekly = document.getElementById("saveWeekly");
+      const btnCloseWeekly = document.getElementById("closeWeekly");
+
+      if (btnSaveWeekly) {
+        btnSaveWeekly.onclick = async () => {
+          const dias = {};
+          document.querySelectorAll(".day-row").forEach(row => {
+            const day = row.getAttribute("data-day");
+            const inputs = row.querySelectorAll("input[type='time']");
+            dias[day] = { inicio: inputs[0].value, fin: inputs[1].value };
+          });
+
+          await setDoc(horarioRef, dias);
+          localStorage.setItem("horarioUsuario", JSON.stringify(dias));
+          if (weeklyModal) weeklyModal.classList.remove("show");
+          showToast("Horario personalizado guardado ☁️");
+          window.dispatchEvent(new Event("horarioActualizado"));
+        };
+      }
+
+      if (btnCloseWeekly) {
+        btnCloseWeekly.onclick = () => {
+          if (confirm("Si cancelas, regresarás a la página de inicio de usuario. ¿Deseas continuar?")) {
+            window.location.href = "../equilife/usuario.html";
+          } else {
+            showToast("Acción cancelada 🌿");
+          }
+        };
+      }
+    } else {
+      localStorage.setItem("horarioUsuario", JSON.stringify(horarioSnap.data()));
+      window.dispatchEvent(new Event("horarioActualizado"));
+    }
+
+    /***** Cargar recordatorios desde Firestore *****/
+    try {
+      const colRef = collection(
+        db,
+        "usuarios",
+        currentUser.uid,
+        "rutina",
+        "datos",
+        "recordatorios"
+      );
+      const snapshot = await getDocs(colRef);
+      eventos = {};
+      snapshot.forEach(docSnap => {
+        const data = docSnap.data();
+        if (!eventos[data.fecha]) eventos[data.fecha] = [];
+        eventos[data.fecha].push({
+          id: docSnap.id,
+          texto: data.texto,
+          todoDia: data.todoDia,
+          horaInicio: data.horaInicio,
+          horaFin: data.horaFin,
+          repeticion: data.repeticion,
+          aviso: data.aviso,
+          tipoAviso: data.tipoAviso
+        });
+      });
+      localStorage.setItem("eventosRutina", JSON.stringify(eventos));
+      window.dispatchEvent(new Event("recordatoriosCargados"));
+      renderRecorditoriosYCalendario();
+    } catch (e) {
+      console.error("Error al cargar recordatorios:", e);
+    }
+
+    /***** Recordatorio en tiempo real (cada minuto) *****/
+    if (!reminderTimer) {
+      reminderTimer = setInterval(() => {
+        const evs = JSON.parse(localStorage.getItem("eventosRutina") || "{}");
+        const hoy = new Date();
+        const hoyStr = `${hoy.getDate().toString().padStart(2, "0")}/${(hoy.getMonth() + 1)
+          .toString()
+          .padStart(2, "0")}/${hoy.getFullYear()}`;
+
+        if (!evs[hoyStr]) return;
+
+        const ahoraMin = hoy.getHours() * 60 + hoy.getMinutes();
+
+        evs[hoyStr].forEach(rec => {
+          if (!rec.horaInicio) return;
+          const [h, m] = rec.horaInicio.split(":").map(Number);
+          const horaMin = h * 60 + m;
+          const diff = Math.abs(ahoraMin - horaMin);
+          const key = `rec-${rec.id}`;
+
+          if (diff <= 1 && !localStorage.getItem(key)) {
+            mostrarModalRecordatorioCumplido(rec.texto, rec.horaInicio);
+            marcarCeldaCumplida(rec.horaInicio);
+
+            actualizarRacha();
+            localStorage.setItem(key, "true");
+          }
+        });
+      }, 60000);
+    }
+
+    /***** Planner inicial + racha *****/
+    generarPlannerSemanal();
+    // await renderRachaSemanal(); // Ya no usamos la racha vieja 🔥
+    await cargarRachaInicial();
+
+
+    // BOTÓN GUARDAR → guarda el planner entero en localStorage
+    document.getElementById("save").onclick = () => {
+      guardarPlanner();
+    };
+
+
+    const previewModal = document.getElementById("previewModal");
+    const tablaPreview = document.getElementById("tablaPreview");
+
+    document.getElementById("verHorario").onclick = () => {
+      const horario = JSON.parse(localStorage.getItem("horarioUsuario") || "{}");
+      if (!Object.keys(horario).length) return showToast("No hay horario configurado");
+
+      const orden = ["lun","mar","mie","jue","vie","sab","dom"];
+      const nombres = {
+        lun: "Lunes",
+        mar: "Martes",
+        mie: "Miércoles",
+        jue: "Jueves",
+        vie: "Viernes",
+        sab: "Sábado",
+        dom: "Domingo"
+      };
+
+      tablaPreview.innerHTML = `
+        <thead>
+          <tr>
+            <th>Día</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${orden.map(d => {
+            const h = horario[d];
+            return `
+              <tr>
+                <td>${nombres[d]}</td>
+                <td>${h.inicio}</td>
+                <td>${h.fin}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      `;
+
+      previewModal.classList.add("show");
+    };
+
+    document.getElementById("cerrarPreview").onclick = () => {
+      previewModal.classList.remove("show");
+    };
+    document.getElementById("descargarPDF").onclick = () => {
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({
+    orientation: "landscape",
+    unit: "pt",
+    format: "a4",
+  });
+
+  // ----------------------------------------------------------
+  // 1. Encabezado
+  // ----------------------------------------------------------
+  doc.setFontSize(22);
+  doc.setTextColor("#7B68EE");
+  doc.text("Horario Semanal – Equilife", 40, 40);
+
+  // ----------------------------------------------------------
+  // 2. Preparar datos de tabla
+  // ----------------------------------------------------------
+  const dias = ["Hora", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+
+  const body = [];
+
+  // Obtener TODAS las horas desde el planner real
+  const celdas = document.querySelectorAll(".celda");
+  const horas = [...new Set([...celdas].map(c => c.dataset.hora))]
+    .sort((a, b) => {
+      const [ha] = a.split(":").map(Number);
+      const [hb] = b.split(":").map(Number);
+      return ha - hb;
+    });
+
+  const mapDias = {
+    "lun": "Lunes",
+    "mar": "Martes",
+    "mie": "Miércoles",
+    "jue": "Jueves",
+    "vie": "Viernes",
+    "sab": "Sábado",
+    "dom": "Domingo"
+  };
+
+  // ----------------------------------------------------------
+  // 3. Construir cada fila (una hora) y cada columna (día)
+  // ----------------------------------------------------------
+  horas.forEach(hora => {
+
+    const fila = [hora]; // Primera columna = hora
+
+    Object.keys(mapDias).forEach(diaKey => {
+      const celda = document.querySelector(
+        `.celda[data-hora="${hora}"][data-dia="${diaKey}"]`
+      );
+
+      if (celda && celda.textContent.trim() !== "") {
+        fila.push({
+          content: celda.textContent.trim(),
+          styles: {
+            fillColor: hexToRgb(celda.style.backgroundColor),
+            textColor: "#000000",
+            fontSize: 10,
+            halign: "center",
+            valign: "middle"
+          }
+        });
+      } else {
+        fila.push("");
+      }
+    });
+
+    body.push(fila);
+  });
+
+  // ----------------------------------------------------------
+  // 4. Generar tabla con estilo profesional
+  // ----------------------------------------------------------
+  doc.autoTable({
+    startY: 70,
+    head: [dias],
+    body: body,
+    theme: "grid",
+    styles: {
+      lineWidth: 0.4,
+      lineColor: "#cccccc",
+      halign: "center",
+      valign: "middle",
+      fontSize: 10,
+      cellPadding: 4,
+    },
+    headStyles: {
+      fillColor: "#7B68EE",
+      textColor: "#ffffff",
+      fontStyle: "bold",
+      halign: "center",
+      fontSize: 12,
+    },
+    alternateRowStyles: {
+      fillColor: "#F5F2FF",
+    },
+    tableWidth: "auto",
+    margin: { left: 25, right: 25 },
+  });
+
+  // ----------------------------------------------------------
+  // 5. Descargar archivo
+  // ----------------------------------------------------------
+  doc.save("horario_equilife.pdf");
+
+};
+
+
+
+// --------------------------------------------------------------
+// Función extra: convierte colores rgb() o hex a formato jsPDF
+// --------------------------------------------------------------
+function hexToRgb(value) {
+  // Si viene hex (#aabbcc)
+  if (value.startsWith("#")) {
+    const bigint = parseInt(value.slice(1), 16);
+    return [ (bigint >> 16) & 255, (bigint >> 8) & 255, bigint & 255 ];
+  }
+
+  // Si viene en rgb(r,g,b)
+  const rgb = value.replace(/[^\d,]/g, "").split(",");
+  return rgb.map(Number);
+}
+
+    document.getElementById("eraseChip").onclick = () => {
+      if (!confirm("¿Modificar un solo día del horario?")) {
+        showToast("Acción cancelada 🌿");
+        return;
+      }
+
+      showToast("Haz clic en la columna del día que quieres modificar");
+
+      const handler = (e) => {
+        if (!e.target.classList.contains("celda")) return;
+
+        const dia = e.target.dataset.dia;
+        const horario = JSON.parse(localStorage.getItem("horarioUsuario") || "{}");
+
+        const opcion = prompt(
+          `¿Qué deseas modificar para ${dia}?\n1 = Inicio\n2 = Fin`, "1"
+        );
+
+        if (opcion !== "1" && opcion !== "2") {
+          showToast("Opción inválida ⚠️");
+          return;
+        }
+
+        const nueva = prompt("Nueva hora (HH:MM):", "09:00");
+        if (!nueva || !/^\d{2}:\d{2}$/.test(nueva)) {
+          showToast("Formato inválido ⚠️");
+          return;
+        }
+
+        if (opcion === "1") horario[dia].inicio = nueva;
+        if (opcion === "2") horario[dia].fin = nueva;
+
+        localStorage.setItem("horarioUsuario", JSON.stringify(horario));
+
+        document.getElementById("table").removeEventListener("click", handler);
+        showToast("Día modificado exitosamente ☁️");
+
+        window.dispatchEvent(new Event("horarioActualizado"));
+      };
+
+      document.getElementById("table").addEventListener("click", handler);
+    };
+
+   document.getElementById("clear").onclick = async () => {
+
+    const opcion = prompt(
+      "¿Qué deseas limpiar?\n1 = Toda la semana\n2 = Solo un día",
+      "1"
+    );
+
+    if (!opcion) {
+      showToast("Acción cancelada 🌿");
+      return;
+    }
+
+    // -------------------------------------------------------
+    //  LIMPIAR TODA LA SEMANA
+    // -------------------------------------------------------
+    if (opcion === "1") {
+
+      if (!confirm("¿Seguro que deseas borrar TODO el horario y TODAS las actividades?")) {
+        showToast("Cancelado 🌿");
+        return;
+      }
+
+      // borrar horario
+      localStorage.removeItem("horarioUsuario");
+      localStorage.removeItem("plannerGuardado");
+
+      // borrar firestore
+      if (currentUser) {
+        const uid = currentUser.uid;
+        const semanasRef = collection(doc(db, "usuarios", uid, "rutina", "mainDoc"), "semanas");
+        const semanasSnap = await getDocs(semanasRef);
+
+        for (const semanaDoc of semanasSnap.docs) {
+          const bloquesRef = collection(semanasRef, semanaDoc.id, "bloques");
+          const bloquesSnap = await getDocs(bloquesRef);
+
+          for (const b of bloquesSnap.docs) {
+            await deleteDoc(b.ref);
+          }
+
+          await deleteDoc(semanaDoc.ref);
+        }
+
+        // borrar horario base de firestore
+        const ref = doc(db, "usuarios", currentUser.uid, "rutina", "horario");
+        await deleteDoc(ref);
+      }
+
+      showToast("Semana completa borrada ☁️");
+      setTimeout(() => window.location.reload(), 700);
+      return;
+    }
+
+    // -------------------------------------------------------
+    //  LIMPIAR SOLO UN DÍA
+    // -------------------------------------------------------
+    if (opcion === "2") {
+      const dia = prompt("Ingresa el día a limpiar: lun, mar, mie, jue, vie, sab, dom");
+
+      if (!["lun","mar","mie","jue","vie","sab","dom"].includes(dia)) {
+        showToast("Día inválido ⚠️");
+        return;
+      }
+
+      // limpiar visual
+      document.querySelectorAll(`.celda[data-dia='${dia}']`).forEach(c => {
+        c.textContent = "";
+        c.style.backgroundColor = "";
+      });
+
+      autoGuardar();
+
+      // borrar en firestore
+      if (currentUser) {
+        const uid = currentUser.uid;
+        const semanasRef = collection(doc(db, "usuarios", uid, "rutina", "mainDoc"), "semanas");
+        const semanasSnap = await getDocs(semanasRef);
+
+        for (const semanaDoc of semanasSnap.docs) {
+          const bloquesRef = collection(semanasRef, semanaDoc.id, "bloques");
+          const bloquesSnap = await getDocs(bloquesRef);
+
+          for (const b of bloquesSnap.docs) {
+            const data = b.data();
+            const nuevasHoras = data.horas.filter(h => h.dia !== dia);
+
+            if (nuevasHoras.length === 0) {
+              await deleteDoc(b.ref);
+            } else {
+              await setDoc(b.ref, { ...data, horas: nuevasHoras });
+            }
+          }
+        }
+      }
+
+      showToast(`Día ${dia.toUpperCase()} borrado ☁️`);
+
+      // 🔥 ABRIR MODAL PARA MODIFICAR ESE DÍA
+      abrirModalModificarDia(dia);
+
+      return;
+    }
+
+
+    showToast("Opción inválida ⚠️");
+  };
+});
+</script>
+
+ </body>
+</html>

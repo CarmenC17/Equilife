@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Equilife - Historial</title>
+  <meta name="description" content="Historial de registros de ánimo." />
+  <link rel="icon" href="../../image/logo.png" type="image" />
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Estilos -->
+  <link rel="stylesheet" href="historial.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+  <h2>Historial Emocional</h2>
+  <div class="volver-container">
+    <a href="../seguimiento.html" class="btn-volver">← Volver a seguimiento</a>
+  </div>
+
+  <div class="year-nav">
+    <button id="prevYear">⟨</button>
+    <span id="yearLabel">2025</span>
+    <button id="nextYear">⟩</button>
+  </div>
+
+  <div class="jar-grid" id="jarGrid"></div>
+
+  <!-- === MODAL DETALLE === -->
+  <div id="detalleModal" class="mmodal" aria-hidden="true">
+    <div class="mmodal-card" role="dialog" aria-modal="true">
+      <button id="closeDetalle" class="mmodal-close">×</button>
+      <h3 id="tituloMes" class="titulo-mood">📊 Resumen del mes</h3>
+      <canvas id="graficoMes" style="width:100%;max-height:300px"></canvas>
+      <div id="detalleContenido" class="detalle-lista"></div>
+    </div>
+  </div>
+
+
+  <!-- Firebase -->
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCTkIHwAd-Pyj6AEM9Hckyf7QpzqJuPqSQ",
+    authDomain: "equilife-66641.firebaseapp.com",
+    projectId: "equilife-66641",
+    storageBucket: "equilife-66641.appspot.com",
+    messagingSenderId: "672714055805",
+    appId: "1:672714055805:web:abc123def456ghi789"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  const meses = ["ene","feb","mar","abr","may","jun","jul","ago","sept","oct","nov","dic"];
+  const moodColors = {
+    "Sereno": "#4CD4A0",
+    "Energético": "#FFD84E",
+    "Neutral": "#C9C9C9",
+    "Triste": "#6BA8E5",
+    "Ansioso": "#F48CA8",
+    "Cansado": "#B18DE2",
+    "Enojado": "#E65A4D"
+  };
+
+  const moodGroups = {
+    Sereno: "positivo",
+    Energético: "positivo",
+    Neutral: "neutro",
+    Cansado: "neutro",
+    Triste: "negativo",
+    Ansioso: "negativo",
+    Enojado: "negativo"
+  };
+
+  const ejercicios = {
+    "Sereno": { nombre: "Meditación guiada 5 min", tipo: "visual", link: "../recursos.html" },
+    "Energético": { nombre: "Respiración 4–7–8", tipo: "auditivo", link: "../recursos.html" },
+    "Neutral": { nombre: "Estiramiento consciente", tipo: "interactivo", link: "../recursos.html" },
+    "Triste": { nombre: "Ejercicio de gratitud", tipo: "reflexivo", link: "../recursos.html" },
+    "Ansioso": { nombre: "Respiración cuadrada", tipo: "auditivo", link: "../recursos.html" },
+    "Cansado": { nombre: "Rutina de descanso guiada", tipo: "visual", link: "../recursos.html" },
+    "Enojado": { nombre: "Liberación corporal suave", tipo: "físico", link: "../recursos.html" }
+  };
+
+  /* === NAVEGACIÓN DE AÑOS === */
+  const hoy = new Date();
+  const añoActual = hoy.getFullYear();
+  let currentYear = añoActual;
+  let userGlobal = null;
+
+  const yearLabel = document.getElementById("yearLabel") || document.getElementById("yearDisplay");
+  const prevBtn = document.getElementById("prevYear");
+  const nextBtn = document.getElementById("nextYear");
+
+  function actualizarNavYear() {
+    if (yearLabel) yearLabel.textContent = currentYear;
+    if (nextBtn) nextBtn.disabled = currentYear >= añoActual;
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      alert("Debes iniciar sesión.");
+      return;
+    }
+    userGlobal = user;
+    actualizarNavYear();
+    await cargarHistorial(userGlobal.uid, currentYear); // siempre usa userGlobal
+  });
+
+  prevBtn.addEventListener("click", async () => {
+    currentYear--;
+    actualizarNavYear();
+    if (userGlobal) await cargarHistorial(userGlobal.uid, currentYear);
+  });
+
+  nextBtn.addEventListener("click", async () => {
+    if (currentYear >= añoActual) return;
+    currentYear++;
+    actualizarNavYear();
+    if (userGlobal) await cargarHistorial(userGlobal.uid, currentYear);
+  });
+
+  async function cargarHistorial(uid, year) {
+    const jarGrid = document.getElementById("jarGrid");
+    jarGrid.innerHTML = "";
+
+    const registrosSnap = await getDocs(collection(db, `usuarios/${uid}/seguimiento`));
+    const registros = registrosSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    const datosMes = {};
+    registros.forEach(r => {
+      let fecha;
+      if (r.creadoEn?.toDate) fecha = r.creadoEn.toDate();
+      else if (typeof r.creadoEn === "string")
+        fecha = new Date(Date.parse(r.creadoEn.replace('p.m.', 'PM').replace('a.m.', 'AM')));
+
+      if (fecha && !isNaN(fecha) && fecha.getFullYear() === year) {
+        const mes = fecha.getMonth();
+        if (!datosMes[mes]) datosMes[mes] = [];
+        datosMes[mes].push({ ...r, fecha });
+      }
+    });
+
+    const mesActual = new Date().getFullYear() === year ? new Date().getMonth() : 11;
+
+    for (let i = 0; i < 12; i++) {
+      const contenedor = document.createElement("div");
+      contenedor.className = "month-container";
+
+      const jar = document.createElement("div");
+      jar.className = "jar lvl-0";
+      jar.dataset.mes = i;
+
+      const label = document.createElement("div");
+      label.className = "month-label";
+      label.textContent = meses[i];
+
+      contenedor.appendChild(jar);
+      contenedor.appendChild(label);
+      jarGrid.appendChild(contenedor);
+
+      // FUTUROS (sin interacción)
+      if (i > mesActual) {
+        jar.classList.add("jar-futuro");
+        continue;
+      }
+
+      const emocionesMes = datosMes[i];
+
+      // MESES SIN REGISTROS PASADOS
+      if (!emocionesMes || emocionesMes.length === 0) {
+        jar.classList.add("jar-vacio");
+        jar.addEventListener("click", () => mostrarSinRegistros(i, year));
+        continue;
+      }
+
+      // MESES CON REGISTROS
+      const emociones = emocionesMes.map(r => r.estado);
+      const conteo = {};
+      emociones.forEach(e => conteo[e] = (conteo[e] || 0) + 1);
+
+      const topEmociones = Object.entries(conteo)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4);
+
+      const total = emociones.length;
+      let offset = 0;
+
+      topEmociones.forEach(([estado, cantidad], idx) => {
+        const color = moodColors[estado] || "#DDD";
+        const altura = (cantidad / total) * 100;
+        const capa = document.createElement("div");
+        capa.className = "liquid-layer";
+        capa.style.height = "0%";
+        capa.style.bottom = `${offset}%`;
+        capa.style.background = color;
+        capa.style.position = "absolute";
+        capa.style.left = 0;
+        capa.style.width = "100%";
+        capa.style.transition = "height 1.2s ease-in-out";
+        jar.appendChild(capa);
+        setTimeout(() => { capa.style.height = `${altura}%`; }, 400 * idx);
+        offset += altura;
+      });
+
+      // Burbujas
+      for (let j = 0; j < 5; j++) {
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.style.left = `${Math.random() * 80 + 10}%`;
+        bubble.style.width = `${Math.random() * 6 + 4}px`;
+        bubble.style.height = bubble.style.width;
+        bubble.style.background = topEmociones[0]
+          ? moodColors[topEmociones[0][0]]
+          : "#CCC";
+        bubble.style.animationDelay = `${Math.random() * 2}s`;
+        jar.appendChild(bubble);
+      }
+
+      // Evento click → modal resumen
+      jar.addEventListener("click", () => mostrarResumenMes(i, datosMes[i], year));
+    }
+  }
+
+  /* === MODAL RESUMEN === */
+  let chartInstance = null;
+  function mostrarResumenMes(mes, registros, year) {
+    const modal = document.getElementById("detalleModal");
+    const cont = document.getElementById("detalleContenido");
+    const titulo = document.getElementById("tituloMes");
+    const canvas = document.getElementById("graficoMes");
+
+    const mesesLargos = [
+      "Enero","Febrero","Marzo","Abril","Mayo","Junio",
+      "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"
+    ];
+    titulo.textContent = `📊 Resumen emocional de ${mesesLargos[mes]} ${year}`;
+    cont.innerHTML = "";
+
+    const conteo = {};
+    registros.forEach(r => conteo[r.estado] = (conteo[r.estado] || 0) + 1);
+
+    const labels = Object.keys(conteo);
+    const data = Object.values(conteo);
+    const colors = labels.map(e => moodColors[e] || "#CCC");
+
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "Frecuencia de emociones",
+          data,
+          backgroundColor: colors,
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    let positivos = 0, negativos = 0, neutros = 0;
+    registros.forEach(r => {
+      const grupo = moodGroups[r.estado];
+      if (grupo === "positivo") positivos++;
+      else if (grupo === "negativo") negativos++;
+      else neutros++;
+    });
+
+    let tendencia = "";
+    if (positivos > negativos + neutros) tendencia = "🌞 Predominio de emociones positivas.";
+    else if (negativos > positivos + neutros) tendencia = "🌧️ Mes emocionalmente desafiante.";
+    else tendencia = "⚖️ Mes equilibrado en emociones.";
+
+    const dominante = Object.entries(conteo).sort((a,b)=>b[1]-a[1])[0][0];
+    const ejercicio = ejercicios[dominante];
+
+    const resumen = document.createElement("div");
+    resumen.className = "resumen-mes";
+    resumen.innerHTML = `
+      <p><strong>Emoción más frecuente:</strong> ${dominante}</p>
+      <p>${tendencia}</p>
+      <p>💡 Ejercicio sugerido: <strong>${ejercicio.nombre}</strong> (${ejercicio.tipo})</p>
+      <div class="acciones-resumen">
+        <a href="${ejercicio.link}" class="btn-recursos">Ir a recursos</a>
+      </div>
+    `;
+    cont.appendChild(resumen);
+
+    modal.setAttribute("aria-hidden", "false");
+    document.getElementById("closeDetalle").onclick = () => modal.setAttribute("aria-hidden", "true");
+    modal.onclick = e => { if (e.target === modal) modal.setAttribute("aria-hidden", "true"); };
+  }
+
+  /* === MODAL SIN REGISTROS === */
+  function mostrarSinRegistros(mes, year) {
+    const modal = document.getElementById("detalleModal");
+    const cont = document.getElementById("detalleContenido");
+    const titulo = document.getElementById("tituloMes");
+    const canvas = document.getElementById("graficoMes");
+
+    const mesesLargos = ["Enero","Febrero","Marzo","Abril","Mayo","Junio",
+      "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
+    titulo.textContent = `📅 ${mesesLargos[mes]} ${year}`;
+    cont.innerHTML = `
+      <p style="margin-top:10px">🚫 No registraste emociones en este mes.</p>
+      <div class="acciones-resumen">
+        <a href="../seguimiento.html" class="btn-volver">Registrar ahora</a>
+      </div>
+    `;
+    if (chartInstance) chartInstance.destroy();
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    modal.setAttribute("aria-hidden", "false");
+    document.getElementById("closeDetalle").onclick =
+      () => modal.setAttribute("aria-hidden", "true");
+    modal.onclick = e => { if (e.target === modal) modal.setAttribute("aria-hidden", "true"); };
+  }
+  </script>
+ </body>
+</html>

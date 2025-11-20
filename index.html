@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Equilife - Bienestar mental</title>
+        <!-- Descripción para buscadores (SEO) -->
+        <meta name="description" content="Herramientas para gestionar el estrés, monitorear tu estado de ánimo y mejorar tu bienestar emocional." />
+        <link rel="icon" href="../image/logo.png" type="image" />
+         <!-- Fuente Inter -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+        <!-- Estilos -->
+        <link rel="stylesheet" href="main.css">
+    </head>
+    <body class="bg-fondo">
+
+    <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand">Equilife</a>
+      <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('menu-open')">☰</button>
+      <nav class="menu">
+        <a href="#servicios">Servicios</a>
+        <a href="#" id="nav-seguimiento">Seguimiento</a>
+        <a href="#" id="nav-comunidad">Comunidad</a>
+        <a href="#" id="nav-relajacion">Recursos</a>
+        <a class="btn btn--light" href="./registro/login.html">Iniciar sesión</a>
+        <a class="btn btn--light" href="./registro/registro.html">Registrarse</a>
+      </nav>
+    </div>
+  </header>
+    <!-- HERO -->
+    <section class="hero grad-hero">
+        <div class="container hero-inner">
+        <div class="hero-copy">
+            <h1>Tu camino hacia el bienestar mental</h1>
+            <p>Registra tu estado de ánimo, encuentra recursos guiados y construye hábitos saludables con apoyo y claridad.</p>
+            <div class="hero-cta">
+            <a class="btn btn--ghost btn--xl" href="./registro/registro.html">Registrarte gratis</a>
+            <a class="btn btn--ghost btn--xl" href="#servicios">Explorar servicios</a>
+            </div>
+        <div class="scroll-down" onclick="document.getElementById('servicios').scrollIntoView({ behavior: 'smooth' })" aria-label="Ver más contenido">
+          Descubre más ↓
+        </div>
+        </div>
+        <div class="hero-ill">
+            <div class="illus-card">
+            <span class="illus-badge">+ Hábitos</span>
+            <span class="illus-badge illus-badge--alt">− Estrés</span>
+            <svg class="illus-icon" viewBox="0 0 64 64" fill="white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="32" cy="16" r="8"/>
+                <path d="M20 36c-6 0-10 4-10 10v8h4v-8c0-4 2-6 6-6h4l4-4h8l4 4h4c4 0 6 2 6 6v8h4v-8c0-6-4-10-10-10H20z"/>
+                <path d="M12 54c0-4 2-6 6-6h4v10h-4c-4 0-6-2-6-4zM42 48h4c4 0 6 2 6 6 0 2-2 4-6 4h-4V48z"/>
+            </svg>
+            </div>
+        </div>
+        </div>
+    </section>
+
+<!-- MODAL: SERVICIOS -->
+<section id="servicios" class="band band--light band--overlap">
+  <div class="container section">
+    <h2 class="title">Cómo Equilife puede ayudarte</h2>
+    <p class="subtitle">Un enfoque integral del cuidado de la salud mental, adaptado a tus necesidades.</p>
+
+    <div class="grid">
+      <article class="card" id="card-seguimiento">
+        <div class="icon">📝</div>
+        <h3>Seguimiento del estado de ánimo</h3>
+        <p>Registra emociones y observa patrones…</p>
+        <a href="#" class="link" data-modal="modal-seguimiento">Empezar ahora →</a>
+      </article>
+
+      <article class="card" id="card-comunidad">
+        <div class="icon">🤝</div>
+        <h3>Comunidad de apoyo</h3>
+        <p>Conecta y comparte experiencias…</p>
+        <a href="#" class="btn" id="abrir-chatbot">Abrir chatbot</a>
+      </article>
+
+      <article class="card" id="card-relajacion">
+        <div class="icon">🧘</div>
+        <h3>Técnicas de relajación</h3>
+        <p>Ejercicios guiados y recursos prácticos…</p>
+        <a href="#" class="link" data-modal="modal-relajacion">Ver recursos →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <!-- MODAL: Seguimiento (requiere registro) -->
+    <div id="modal-seguimiento" class="modal" aria-hidden="true">
+      <div class="modal-content modal-card modal--seguimiento" role="dialog" aria-modal="true" aria-labelledby="titulo-seg">
+        <button class="close" aria-label="Cerrar">×</button>
+        <h3 id="titulo-seg">📝 Seguimiento del estado de ánimo</h3>
+        <p>Para guardar tu historial y ver patrones necesitas una cuenta.</p>
+        <div class="badge-required">🔒 Requiere registro</div>
+        <div class="actions">
+          <a href="./registro/registro.html" class="btn">Registrarme</a>
+          <a href="./registro/login.html" class="btn">Iniciar sesión</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Relajación -->
+    <div id="modal-relajacion" class="modal" aria-hidden="true">
+      <div class="modal-content modal-card modal--relajacion" role="dialog" aria-modal="true" aria-labelledby="titulo-rel">
+        <button class="close" aria-label="Cerrar">×</button>
+        <h3 id="titulo-rel">🧘 Técnicas de relajación</h3>
+        <ul class="res-list">
+          <li>Respiración 4–7–8</li>
+          <li>Meditación guiada 5 min</li>
+          <li>Relajación muscular progresiva</li>
+          <li>Sonidos: lluvia suave / olas</li>
+        </ul>
+        <div class="actions">
+          <a href="#" class="btn" id="ver-mas-recursos">Ver más recursos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Recursos según interés -->
+    <div id="modal-recursos" class="modal" aria-hidden="true">
+      <div class="modal-content modal-card modal--relajacion recursos-modal" role="dialog" aria-modal="true" aria-labelledby="recursos-title">
+        <button class="close" aria-label="Cerrar">×</button>
+        <h3 id="recursos-title">Recursos según tu interés</h3>
+
+        <div class="modal-body">
+          <!-- Botones de categoría -->
+          <div class="chips" id="chips-intereses">
+            <button class="chip is-active" data-cat="ansiedad">Ansiedad</button>
+            <button class="chip" data-cat="sueno">Sueño</button>
+            <button class="chip" data-cat="estres_laboral">Estrés laboral</button>
+            <button class="chip" data-cat="atencion_plena">Atención plena</button>
+            <button class="chip" data-cat="respiracion">Respiración</button>
+            <button class="chip" data-cat="jovenes">Niños / Adolescentes</button>
+          </div>
+
+          <!-- Contenedor de tarjetas -->
+          <div id="lista-recursos" class="recursos-grid"></div>
+
+          <!-- Llamado a la acción -->
+          <div class="cta-reg">
+            <p>¿Quieres acceder a más ejercicios y guardar tu progreso?</p>
+            <div class="actions">
+              <a href="./registro/registro.html" class="btn">Registrarme</a>
+              <a href="./registro/login.html" class="btn">Iniciar sesión</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA: Crear Rutina Saludable -->
+    <section class="cta container" id="recursos">
+      <div class="cta-inner">
+        <h3>🗓️ Construye una rutina saludable</h3>
+        <p>Programa recordatorios y hábitos diarios con nuestro planificador simple.</p>
+        <a class="btn" href="#rutina" id="btn-rutina">Crear mi rutina</a>
+      </div>
+    </section>
+
+    <!-- MODAL: Crear Rutina -->
+    <div id="modal-rutina" class="modal" aria-hidden="true">
+      <div class="modal-content modal-card" role="dialog" aria-modal="true" aria-labelledby="titulo-rutina">
+        <button class="close" aria-label="Cerrar">×</button>
+        <h3 id="titulo-rutina">📅 Crear mi rutina</h3>
+        <p>Para guardar y personalizar tu rutina necesitas una cuenta.</p>
+        <div class="badge-required">🔒 Requiere registro</div>
+        <div class="actions">
+          <a href="./registro/registro.html" class="btn">Registrarme</a>
+          <a href="./registro/login.html" class="btn btn--light">Iniciar sesión</a>
+        </div>
+      </div>
+    </div>
+
+  </body>
+
+      <!-- FOOTER -->
+    <hr class="footer-divider" />
+    <footer class="footer">
+      <div class="container footer-inner">
+        
+        <div>
+          <nav class="footer-links">
+            <a href="./footer/acerca.html">Acerca de</a>
+            <a href="./footer/contacto.html">Contacto</a>
+            <a href="./footer/terminos.html" data-open-terms>Términos y Condiciones</a>
+            <a href="./footer/priv.html">Privacidad</a>
+          </nav>
+          <small>©2025 Equilife. Todos los derechos reservados.</small>
+        </div>
+
+        <div class="footer-social">
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+            <div class="social-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.675 0h-21.35A1.33 1.33 0 0 0 0 1.326v21.348C0 23.405.595 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.464.099 2.796.143v3.24l-1.919.001c-1.504 0-1.796.715-1.796 1.763v2.31h3.587l-.467 3.622h-3.12V24h6.116A1.326 1.326 0 0 0 24 22.674V1.326A1.326 1.326 0 0 0 22.675 0z"/></svg>
+            </div>
+          </a>
+          <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">
+            <div class="social-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 4.557a9.83 9.83 0 0 1-2.828.775A4.932 4.932 0 0 0 23.337 3.1a9.864 9.864 0 0 1-3.127 1.195A4.918 4.918 0 0 0 8.826 8.777 13.944 13.944 0 0 1 1.671 3.149a4.918 4.918 0 0 0 1.523 6.573A4.897 4.897 0 0 1 .96 9.1v.62A4.923 4.923 0 0 0 4.906 13.99a4.996 4.996 0 0 1-2.212.084 4.93 4.93 0 0 0 4.6 3.417A9.868 9.868 0 0 1 0 19.54 13.94 13.94 0 0 0 7.548 21.752C16.603 21.752 21.558 14.256 21.558 7.77c0-.213-.005-.425-.014-.636A10.012 10.012 0 0 0 24 4.557z"/></svg>
+            </div>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+            <div class="social-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm5 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm6-1a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+              </svg>
+            </div>
+          </a>
+        </div>
+    </footer>
+    <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const scrollToServicios = () => {
+      const seccion = document.getElementById("servicios");
+      seccion?.scrollIntoView({ behavior: "smooth" });
+    };
+
+    const resaltarCard = (id) => {
+      const card = document.getElementById(id);
+      if (card) {
+        card.classList.add("resaltar");
+        setTimeout(() => card.classList.remove("resaltar"), 1800);
+      }
+    };
+
+    document.getElementById("nav-seguimiento")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToServicios();
+      resaltarCard("card-seguimiento");
+    });
+
+    document.getElementById("nav-comunidad")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToServicios();
+      resaltarCard("card-comunidad");
+    });
+
+    document.getElementById("nav-relajacion")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToServicios();
+      resaltarCard("card-relajacion");
+    });
+  });
+</script>
+
+    <script>
+    (() => {
+    const card = document.querySelector('.illus-card');
+    const icon = document.querySelector('.illus-icon');
+    if(!card || !icon) return;
+
+    const strength = 16;  // inclinación
+    const move = 28;      // desplazamiento del fondo
+
+    card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+
+        card.style.transform = `rotateX(${(-y*strength)}deg) rotateY(${(x*strength)}deg)`;
+        card.style.setProperty('--gx', `${50 + x*move}%`);
+        card.style.setProperty('--gy', `${50 + y*move}%`);
+
+        icon.style.transform = `translate(-50%,-44%) scale(${1.02 + y*0.08})`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.setProperty('--gx','50%'); card.style.setProperty('--gy','50%');
+        icon.style.transform = 'translate(-50%,-44%)';
+    });
+    })();
+    </script>
+    <script>
+        // Abrir modales desde enlaces con data-modal
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-modal]');
+            if (trigger) {
+            e.preventDefault();
+            const id = trigger.getAttribute('data-modal');
+            const m = document.getElementById(id);
+            if (m) m.classList.add('open');
+            }
+            if (e.target.matches('[data-close]') || e.target.classList.contains('modal')) {
+            const m = e.target.closest('.modal') || e.target;
+            m.classList.remove('open');
+            }
+        });
+        // Esc para cerrar
+        window.addEventListener('keydown', (e)=>{
+            if(e.key==='Escape') document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
+        });
+
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const btnVerMas = document.getElementById("ver-mas-recursos");
+        const modalRelajacion = document.getElementById("modal-relajacion");
+        const modalRecursos = document.getElementById("modal-recursos");
+
+        btnVerMas.addEventListener("click", function (e) {
+          e.preventDefault();
+          // Cierra el modal actual
+          modalRelajacion.classList.remove("open");
+          modalRelajacion.setAttribute("aria-hidden", "true");
+
+          // Abre el modal de recursos
+          modalRecursos.classList.add("open");
+          modalRecursos.setAttribute("aria-hidden", "false");
+        });
+      });
+    </script>
+
+   <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const modalLinks = document.querySelectorAll("[data-modal]");
+        const modals = document.querySelectorAll(".modal");
+        const closeButtons = document.querySelectorAll(".modal .close");
+
+        modalLinks.forEach(link => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const targetModalId = this.getAttribute("data-modal");
+            const modal = document.getElementById(targetModalId);
+            if (modal) {
+              modal.classList.add("open");
+              modal.setAttribute("aria-hidden", "false");
+            }
+          });
+        });
+
+        closeButtons.forEach(btn => {
+          btn.addEventListener("click", function () {
+            const modal = this.closest(".modal");
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+          });
+        });
+
+        modals.forEach(modal => {
+          modal.addEventListener("click", function (e) {
+            if (e.target === modal) {
+              modal.classList.remove("open");
+              modal.setAttribute("aria-hidden", "true");
+            }
+          });
+        });
+      });
+    </script>
+
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const listaRecursos = document.getElementById("lista-recursos");
+        const botonesCategoria = document.querySelectorAll("#chips-intereses .chip");
+
+        const RECURSOS = {
+          ansiedad: [
+            { titulo:'Respiración 4–7–8', tipo:'Instrucción', dur:'2 min', desc:'Inhala 4s, retén 7s y exhala 8s. Repite 4 ciclos.' },
+            { titulo:'Anclaje sensorial 5-4-3-2-1', tipo:'Instrucción', dur:'4 min', desc:'Nombra 5 cosas que ves, 4 que sientes, 3 que oyes, 2 que hueles, 1 que saboreas.' },
+            { titulo:'Diario de preocupación breve', tipo:'Instrucción', dur:'5-10 min', desc:'Escribe la preocupación, evidencia a favor/en contra y una acción pequeña de 10 min.' },
+          ],
+          sueno: [
+            { titulo:'Body scan para dormir', tipo:'Instrucción', dur:'8 min', desc:'Recorre el cuerpo de pies a cabeza soltando tensión al exhalar.' },
+            { titulo:'Rutina en 3 pasos', tipo:'Instrucción', dur:'7 min', desc:'Desconexión digital, respiración 4-6 y luz tenue 30 min antes de dormir.' },
+          ],
+          estres_laboral: [
+            { titulo:'Pomodoro suave', tipo:'Instrucción', dur:'25/5', desc:'Trabaja 25 min, pausa consciente 5 min (respira 4-4-6). Repite 3 veces.' },
+            { titulo:'RMP básica', tipo:'Instrucción', dur:'6 min', desc:'Contrae y suelta grupos musculares de piernas a rostro.' },
+          ],
+          atencion_plena: [
+            { titulo:'1’ respiración consciente', tipo:'Instrucción', dur:'1 min', desc:'Observa la respiración; vuelve cuando te distraigas.' },
+            { titulo:'Observa-piensa-siente', tipo:'Instrucción', dur:'3 min', desc:'Describe sin juzgar lo que ves/piensas/sientes.' },
+          ],
+          respiracion: [
+            { titulo:'Caja 4-4-4-4', tipo:'Instrucción', dur:'2 min', desc:'Inhala 4s, retén 4s, exhala 4s, retén 4s. 6 rondas.' },
+            { titulo:'Exhalación 4-6', tipo:'Instrucción', dur:'3 min', desc:'Inhala 4s y exhala 6s para activar calma.' },
+          ],
+          jovenes: [
+            { titulo:'Semáforo emocional', tipo:'Instrucción', dur:'5 min', desc:'Rojo=alto, Amarillo=pausa, Verde=sigue.' },
+            { titulo:'Respirar con la mano', tipo:'Instrucción', dur:'2 min', desc:'Traza la mano: sube-inhala, baja-exhala en cada dedo.' },
+          ],
+        };
+
+        function mostrarRecursos(cat) {
+          listaRecursos.innerHTML = "";
+          RECURSOS[cat].forEach(recurso => {
+            const div = document.createElement("div");
+            div.className = "recurso-card";
+            div.innerHTML = `
+              <div class="recurso-info">
+                <strong>${recurso.titulo}</strong>
+                <span class="duracion">· ${recurso.dur}</span>
+              </div>
+              <div class="tooltip-desc">${recurso.desc}</div>
+            `;
+            listaRecursos.appendChild(div);
+          });
+        }
+
+        botonesCategoria.forEach(btn => {
+          btn.addEventListener("click", () => {
+            botonesCategoria.forEach(b => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            const cat = btn.dataset.cat;
+            mostrarRecursos(cat);
+          });
+        });
+
+        // Activar por defecto
+        document.querySelector("#chips-intereses .chip.is-active").click();
+      });
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const btnRutina = document.getElementById("btn-rutina");
+        const cajaAcceso = document.getElementById("rutina-acceso");
+
+        btnRutina.addEventListener("click", () => {
+          cajaAcceso.classList.toggle("oculto");
+        });
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const modal = document.getElementById("modal-rutina");
+        const btnAbrir = document.getElementById("btn-rutina");
+        const btnCerrar = document.getElementById("cerrar-btn");
+        const overlay = document.getElementById("cerrar-modal");
+
+        btnAbrir.addEventListener("click", () => {
+          modal.setAttribute("aria-hidden", "false");
+        });
+
+        btnCerrar.addEventListener("click", () => {
+          modal.setAttribute("aria-hidden", "true");
+        });
+
+        overlay.addEventListener("click", () => {
+          modal.setAttribute("aria-hidden", "true");
+        });
+      });
+    </script>
+    <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const modalRutina = document.getElementById("modal-rutina");
+    const botonRutina = document.getElementById("btn-rutina");
+
+    botonRutina?.addEventListener("click", (e) => {
+      e.preventDefault();
+      modalRutina.classList.add("open");
+      modalRutina.setAttribute("aria-hidden", "false");
+    });
+
+    // Cierre del modal
+    modalRutina?.querySelector(".close")?.addEventListener("click", () => {
+      modalRutina.classList.remove("open");
+      modalRutina.setAttribute("aria-hidden", "true");
+    });
+
+    // Cierre al hacer clic fuera del contenido
+    modalRutina?.addEventListener("click", function (e) {
+      if (e.target === modalRutina) {
+        modalRutina.classList.remove("open");
+        modalRutina.setAttribute("aria-hidden", "true");
+      }
+    });
+  });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    setupVoiceflow();
+  });
+
+  function setupVoiceflow() {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = 'https://cdn.voiceflow.com/widget/bundle.mjs';
+    script.onload = () => {
+      window.voiceflow?.chat?.load({
+        verify: { projectID: '6730bdaa905199c9a7d57847' },
+        url: 'https://general-runtime.voiceflow.com',
+        versionID: 'production'
+      });
+      document.getElementById('abrir-chatbot')?.addEventListener('click', e => {
+        e.preventDefault();
+        window.voiceflow?.chat?.open?.();
+      });
+    };
+    document.head.appendChild(script);
+  }
+</script>
+
+
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Equilife - Bienestar mental</title>
+        <!-- Descripción para buscadores (SEO) -->
+        <meta name="description" content="Herramientas para monitorear tu estado de ánimo." />
+        <link rel="icon" href="../image/logo.png" type="image/x-icon">
+         <!-- Fuente Inter -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+        <!-- Estilos -->
+        <link rel="stylesheet" href="resumen.css?v=2">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    </head>
+    <body class="bg-fondo">
+        <!-- NAV -->
+        <header class="nav">
+            <div class="container nav-inner">
+                <a class="brand" href="../equilife/usuario.html">🏠 Equilife </a>
+                <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('menu-open')">☰</button>
+                <nav class="menu">
+                    <a href="seguimiento.html">Seguimiento</a>
+                    <a href="rutina.html">Mi rutina</a>
+                    <a href="recursos.html">Recursos</a>
+                    <a href="resumen.html">Resumen</a>
+                    <a class="btn btn--light" href="../registro/logout.html">Cerrar sesión</a>
+                </nav>
+            </div>
+        </header>
+ <!-- MAIN -->
+  <main class="container resumen-main">
+<section class="resumen-main container-resumen-main">
+  <h1 class="title-resumen">📊 Tu resumen de bienestar</h1>
+
+  <div class="resumen-grid">
+    <!-- Estados -->
+    <article class="card-resumen" data-card="estados" tabindex="0" role="button" aria-expanded="false">
+      <span class="emoji">🧠</span>
+      <h3>Registro de estados</h3>
+      <p>Haz clic para ver tu estado más reciente.</p>
+
+    <div class="detalle-flotante" id="detalle-estados">
+    <button class="close-float" aria-label="Cerrar">×</button>
+    <h4>Tu estado emocional esta semana</h4>
+    <canvas id="grafica-estados" width="300" height="180"></canvas>
+    </div>
+
+    </article>
+
+    <!-- Actividades -->
+    <article class="card-resumen" data-card="actividades" tabindex="0" role="button" aria-expanded="false">
+      <span class="emoji">⭐</span>
+      <h3>Actividades más comunes</h3>
+      <p>Haz clic para ver las actividades que más haces.</p>
+    <div class="detalle-flotante" id="detalle-actividades">
+    <button class="close-float" aria-label="Cerrar">×</button>
+    <h4>Actividades más frecuentes</h4>
+    <ul id="actividades-positivas"></ul>
+    <h4 style="margin-top:1rem;">Actividades dejadas</h4>
+    <ul id="actividades-negativas"></ul>
+    </div>
+
+    </article>
+
+    <!-- Consejo -->
+    <article class="card-resumen" data-card="consejo" tabindex="0" role="button" aria-expanded="false">
+      <span class="emoji">🤖</span>
+      <h3>Consejo del día</h3>
+      <p>Haz clic para ver un consejo para hoy.</p>
+
+      <div class="detalle-flotante">
+        <button class="close-float" aria-label="Cerrar">×</button>
+        <div class="consejo-titulo">
+          <h4>🌿 Consejo de hoy</h4>
+        </div>
+
+        <div class="consejo-contenido" id="consejo-dia"></div>
+
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="pdf-section">
+  <button id="btn-descargar-pdf" class="btn-pdf">
+    📄 Descargar mi progreso en PDF
+  </button>
+</div>
+
+
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+      import { 
+        getAuth, onAuthStateChanged 
+      } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+      import { 
+        getFirestore, collection, getDocs, query, orderBy, limit 
+      } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCTkIHwAd-Pyj6AEM9Hckyf7QpzqJuPqSQ",
+        authDomain: "equilife-66641.firebaseapp.com",
+        projectId: "equilife-66641",
+        storageBucket: "equilife-66641.appspot.com",
+        messagingSenderId: "672714055805",
+        appId: "1:672714055805:web:xxxxxxxxxxxxxxxxxxxxxx"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      // =========================
+      // VARIABLES GLOBALES
+      // =========================
+      let moodsGlobal = [];
+      let historialGlobal = [];
+      let actividadesGlobal = { positivas: [], negativas: [] };
+
+
+
+      // ================= IA: prompt + llamada a tu backend =================
+
+      function construirPrompt(moodHoy, cantidad) {
+        if (!moodHoy) {
+          return "Genera un consejo breve y empático de bienestar para alguien que no reportó emociones hoy.";
+        }
+
+        return `
+    Genera un consejo empático, cálido y práctico (50–70 palabras) basado en este estado emocional:
+
+    Estado predominante del día: ${moodHoy}
+    Cantidad de registros del día: ${cantidad}
+
+    Si la cantidad es 3 o más, significa que la persona repite el mismo estado varias veces: haz el consejo más profundo, reconfortante y orientado a mejorar gradualmente.
+
+    No menciones que eres IA ni la cantidad de registros. Solo da el consejo.
+        `;
+      }
+
+      async function generarConsejoIA(moodHoy, cantidad) {
+        try {
+          const res = await fetch("http://localhost:4000/ia/consejo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ moodHoy, cantidad })  // ← CORRECTO
+          });
+
+          const data = await res.json();
+          return data.mensaje || "No se pudo generar un consejo por el momento.";
+        } catch (e) {
+          return "No se pudo generar el consejo debido a un error en la conexión.";
+        }
+      }
+
+      // ================= Firestore: cargar registros =================
+
+      async function cargarMoods(uid) {
+        const q = query(
+          collection(db, "usuarios", uid, "seguimiento"),
+          orderBy("creadoEn", "desc"),
+          limit(50)
+        );
+
+        const snap = await getDocs(q);
+
+        const registros = snap.docs.map(doc => {
+          const data = doc.data();
+          return {
+            fecha: data.creadoEn,   // Timestamp real
+            mood: data.estado       // Estado: "Cansado", "Ansioso", etc.
+          };
+        });
+
+        console.log("Registros cargados para resumen:", registros);
+        return registros;
+      }
+
+      // Estado predominante del día (para el consejo IA)
+      function obtenerMoodDelDia(moods) {
+        const hoy = new Date();
+        hoy.setHours(0,0,0,0);
+
+        const conteo = {};
+
+        moods.forEach(entry => {
+          if (!entry.fecha || !entry.mood) return;
+
+          const fecha = entry.fecha.toDate
+            ? entry.fecha.toDate()
+            : new Date(entry.fecha);
+
+          const soloDia = new Date(fecha);
+          soloDia.setHours(0,0,0,0);
+
+          if (soloDia.getTime() === hoy.getTime()) {
+            let mood = entry.mood
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "");
+
+            conteo[mood] = (conteo[mood] || 0) + 1;
+          }
+        });
+
+        let dominante = null;
+        let max = 0;
+        for (const mood in conteo) {
+          if (conteo[mood] > max) {
+            max = conteo[mood];
+            dominante = mood;
+          }
+        }
+        return { mood: dominante, cantidad: max };
+      }
+
+      // ================= UI tarjetas + gráfica =================
+
+      (function () {
+        const cards = document.querySelectorAll('.card-resumen');
+        function closeAll(){
+          cards.forEach(c=>{
+            c.classList.remove('expanded');
+            c.setAttribute('aria-expanded','false');
+          });
+        }
+        cards.forEach(card=>{
+          card.addEventListener('click', e=>{
+            if(e.target.closest('.close-float')) { closeAll(); return; }
+            const isOpen = card.classList.contains('expanded');
+            closeAll();
+            if(!isOpen){ card.classList.add('expanded'); card.setAttribute('aria-expanded','true'); }
+          });
+          card.addEventListener('keydown', e=>{
+            if(e.key==='Enter' || e.key===' ') { e.preventDefault(); card.click(); }
+            if(e.key==='Escape'){ closeAll(); }
+          });
+        });
+        document.addEventListener('click', e=>{
+          if(!e.target.closest('.card-resumen')) closeAll();
+        });
+
+        function generarGrafica(moods) {
+          const dias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+
+          const moodToValor = {
+            enojado: 1,
+            triste: 2,
+            ansioso: 3,
+            cansado: 4,
+            neutral: 5,
+            sereno: 6,
+            energetico: 7
+          };
+
+          const valorToLabel = {
+            1: '😡 Enojado',
+            2: '😢 Triste',
+            3: '😰 Ansioso',
+            4: '😮‍💨 Cansado',
+            5: '😐 Neutral',
+            6: '🍃 Sereno',
+            7: '🌞 Energético'
+          };
+
+          const hoy = new Date();
+          const hoyIdx = (hoy.getDay() + 6) % 7;      // 0 = lunes
+
+          const conteos = Array(7).fill(null).map(() => ({}));
+          const ultimaDelDia = Array(7).fill(null); // { mood, fecha }
+
+          moods.forEach(entry => {
+            if (!entry.fecha || !entry.mood) return;
+
+            const fecha = entry.fecha.toDate
+              ? entry.fecha.toDate()
+              : new Date(entry.fecha);
+
+            const idx = (fecha.getDay() + 6) % 7; // lunes=0
+
+            let mood = entry.mood
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "");
+
+            conteos[idx][mood] = (conteos[idx][mood] || 0) + 1;
+
+            if (!ultimaDelDia[idx] || fecha > ultimaDelDia[idx].fecha) {
+              ultimaDelDia[idx] = { mood, fecha };
+            }
+          });
+
+          const dataPorDia = Array(7).fill(null);
+
+          for (let idx = 0; idx < 7; idx++) {
+            let moodFinal = null;
+
+            if (idx < hoyIdx) {
+              const c = conteos[idx];
+              let mejorMood = null;
+              let mejorCount = 0;
+              for (const m in c) {
+                if (c[m] > mejorCount) {
+                  mejorCount = c[m];
+                  mejorMood = m;
+                }
+              }
+              if (mejorMood && mejorCount >= 3) {
+                moodFinal = mejorMood;
+              } else if (ultimaDelDia[idx]) {
+                moodFinal = ultimaDelDia[idx].mood;
+              }
+            } else if (idx === hoyIdx) {
+              if (ultimaDelDia[idx]) {
+                moodFinal = ultimaDelDia[idx].mood;
+              }
+            }
+
+            dataPorDia[idx] = moodFinal ? moodToValor[moodFinal] : null;
+          }
+
+          const ctx = document.getElementById('grafica-estados').getContext('2d');
+          new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: dias,
+              datasets: [{
+                label: 'Emoción predominante del día',
+                data: dataPorDia,
+                borderColor: '#FD5C87',
+                backgroundColor: 'rgba(253,92,135,0.2)',
+                tension: 0.4,
+                pointRadius: 6,
+                pointBackgroundColor: '#8B6BAA'
+              }]
+            },
+            options: {
+              responsive: true,
+              spanGaps: false,
+              scales: {
+                y: {
+                  min: 1,
+                  max: 7,
+                  ticks: {
+                    stepSize: 1,
+                    callback: val => valorToLabel[val] || ''
+                  }
+                }
+              },
+              plugins: {
+                tooltip: {
+                  callbacks: {
+                    label: ctx => valorToLabel[ctx.parsed.y] || ''
+                  }
+                }
+              }
+            }
+          });
+        }
+
+        // ================= Listener de autenticación =================
+        onAuthStateChanged(auth, async (user) => {
+          if (!user) {
+            alert("⚠️ Debes iniciar sesión");
+            window.location.href = "../registro/login.html";
+            return;
+          }
+
+          const moods = await cargarMoods(user.uid);
+          generarGrafica(moods);
+
+          // Guardar moods globales para usar en el PDF
+          moodsGlobal = moods;
+
+          // IA: consejo del día basado en estado predominante
+          const { mood: moodHoy, cantidad } = obtenerMoodDelDia(moods);
+          const consejoIA = await generarConsejoIA(moodHoy, cantidad);
+          document.getElementById("consejo-dia").textContent = consejoIA;
+
+          // 🌟 Actividades frecuentes / dejadas
+          const actMap = JSON.parse(localStorage.getItem('eq-acts') || '{}');
+          const positivas = Object.entries(actMap).sort((a,b)=>b[1]-a[1]).slice(0,3);
+          const negativas = Object.entries(actMap).filter(([_,v])=>v === 1).slice(0,3);
+
+          // Guardar actividades para el PDF
+          actividadesGlobal = { positivas, negativas };
+
+          const ulPos = document.getElementById('actividades-positivas');
+          const ulNeg = document.getElementById('actividades-negativas');
+
+          ulPos.innerHTML = positivas.length ? positivas.map(([k])=>`<li>${k}</li>`).join('') : '<li>No hay datos</li>';
+          ulNeg.innerHTML = negativas.length ? negativas.map(([k])=>`<li>${k}</li>`).join('') : '<li>No hay actividades omitidas</li>';
+        });
+
+
+      })();
+
+      document.getElementById("btn-descargar-pdf").addEventListener("click", async () => {
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF("p", "mm", "a4");
+
+          /* ==== COLORES ==== */
+          const morado = [85, 60, 140];
+          const texto = [60, 60, 60];
+          const gris = [120, 120, 120];
+          const rosado = [253, 92, 135];
+
+          /* ==== 1. PORTADA ==== */
+          pdf.setFillColor(247, 242, 255);
+          pdf.rect(0, 0, 210, 297, "F");
+
+          // Logo
+          const logoImg = "../image/logo.png";  
+          pdf.addImage(logoImg, "PNG", 75, 25, 60, 60);
+
+          // Título
+          pdf.setFontSize(26);
+          pdf.setTextColor(...morado);
+          pdf.text("Reporte de Progreso", 105, 110, { align: "center" });
+
+          pdf.setFontSize(16);
+          pdf.setTextColor(...gris);
+          pdf.text("Equilife - Bienestar emocional", 105, 122, { align: "center" });
+
+          pdf.setFontSize(12);
+          pdf.text(`Fecha: ${new Date().toLocaleDateString()}`, 105, 135, { align: "center" });
+
+          pdf.setDrawColor(...morado);
+          pdf.setLineWidth(0.8);
+          pdf.line(55, 145, 155, 145);
+
+          pdf.addPage();
+
+          /* ==== 2. ESTADO DEL DÍA ==== */
+          const { mood: moodHoy, cantidad } = obtenerMoodDelDia(moodsGlobal);
+
+          pdf.setFontSize(20);
+          pdf.setTextColor(...morado);
+          pdf.text("Estado emocional del día", 15, 25);
+
+          pdf.setFontSize(13);
+          pdf.setTextColor(...texto);
+          pdf.text(`• Emoción predominante: ${moodHoy ? moodHoy.toUpperCase() : "NO REGISTRADO"}`, 15, 40);
+          pdf.text(`• Registros del día: ${cantidad || 0}`, 15, 48);
+
+          /* ==== 3. CONSEJO DEL DÍA ==== */
+          pdf.setFontSize(20);
+          pdf.setTextColor(...morado);
+          pdf.text("Consejo del día", 15, 70);
+
+          const consejo = document.getElementById("consejo-dia").textContent || "No disponible.";
+          pdf.setFontSize(12);
+          pdf.setTextColor(...texto);
+          const consejoLines = pdf.splitTextToSize(consejo, 180);
+          pdf.text(consejoLines, 15, 82);
+
+          /* ==== 4. GRÁFICA SEMANAL ==== */
+          pdf.setFontSize(20);
+          pdf.setTextColor(...morado);
+          pdf.text("Gráfica emocional semanal", 15, 135);
+
+          const graficaCanvas = document.getElementById("grafica-estados");
+
+          // Esperar que Chart.js realmente haya dibujado
+          await new Promise(r => setTimeout(r, 400));
+
+          const graficaImg = graficaCanvas.toDataURL("image/png");
+
+          pdf.addImage(graficaImg, "PNG", 15, 145, 180, 90);
+
+          pdf.addPage();
+
+          /* ==== 5. ACTIVIDADES ==== */
+          pdf.setFontSize(20);
+          pdf.setTextColor(...morado);
+          pdf.text("Actividades más comunes", 15, 25);
+
+          pdf.setFontSize(14);
+          pdf.setTextColor(...texto);
+          pdf.text("Frecuentes:", 15, 40);
+
+          let y = 48;
+          actividadesGlobal.positivas.forEach(([act, veces]) => {
+              pdf.text(`• ${act} (${veces} veces)`, 20, y);
+              y += 7;
+          });
+
+          if (!actividadesGlobal.positivas.length) {
+              pdf.text("No hay actividades registradas.", 20, y);
+              y += 10;
+          }
+
+          y += 10;
+          pdf.setFontSize(14);
+          pdf.text("Actividades dejadas:", 15, y);
+          y += 8;
+
+          actividadesGlobal.negativas.forEach(([act]) => {
+              pdf.text(`• ${act}`, 20, y);
+              y += 7;
+          });
+
+          if (!actividadesGlobal.negativas.length) {
+              pdf.text("No hay actividades omitidas.", 20, y);
+          }
+
+          /* ==== FINAL ==== */
+          pdf.save("mi-progreso-equilife.pdf");
+      });
+
+
+    </script>
+  </body>
+</html>

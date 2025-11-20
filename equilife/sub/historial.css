@@ -1,0 +1,253 @@
+:root {
+  --primario: #FD5C87;
+  --secundario: #01C7E8;
+  --amarillo: #FEBE51;
+  --rosa-claro: #FDC7CC;
+  --lila: #C995D8;
+  --morado: #8B6BAA;
+  --azul-300: #77C3E9;
+  --azul-100: #BCC5F5;
+  --c1: #FEBE51;
+  --c2: #01C7E8;
+  --c3: #77C3E9;
+  --c4: #8391D6;
+  --c5: #BCC5F5;
+  --c6: #8B6BAA;
+  --c7: #C995D8;
+  --c8: #F4ECF5;
+  --c9: #FD5C87;
+  --c10: #FDC7CC;
+  --bg: var(--c8);
+  --ink: #1d1d1f;
+  --muted: #5f6570;
+  --card: #fff;
+  --texto: #333;
+  --fondo: #FAFAFA;
+  --blanco: #fff;
+}
+
+/* Fondo general */
+body {
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(1000px 700px at 50% -20%, var(--c10) 0%, transparent 65%),
+              radial-gradient(900px 600px at 120% 20%, var(--c7) 0%, transparent 55%);
+  background-color: var(--c8);
+  margin: 40px;
+  padding: 0;
+  text-align: center;
+}
+
+/* Título */
+h2 {
+  margin-top: 25px;
+  color: var(--texto);
+  font-weight: 600;
+}
+
+/* Navegación del año */
+.year-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.year-nav button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--morado);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.year-nav button:hover {
+  transform: scale(1.3);
+  color: var(--primario);
+}
+
+/* Cuadrícula 3x3 */
+.jar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px 10px;
+  justify-items: center;
+  max-width: 800px;
+  margin: auto;
+}
+
+.month-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Frascos */
+.jar {
+  width: 80px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 2.5px solid #c0c0c0;
+  border-radius: 25px 25px 40px 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1), inset 0 0 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.jar:hover {
+  transform: scale(1.05);
+}
+
+.jar-vacio {
+  opacity: 0.5;
+  border: 2px dashed #ccc;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+}
+
+.jar-futuro {
+  border: 2px dashed #aaa;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(200,200,200,0.2),
+    rgba(200,200,200,0.2) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.jar-futuro:hover {
+  transform: none;
+}
+
+
+/* Líquido con animación */
+.liquid {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 0%;
+  border-radius: 25px;
+  animation: wave 3s infinite ease-in-out;
+  transition: height 1.2s ease-in-out, background 0.4s ease-in-out;
+}
+
+.liquid-layer {
+  border-radius: 0;
+  opacity: 0.95;
+  transform-origin: bottom;
+}
+
+/* Etiquetas de los meses */
+.month-label {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Niveles de llenado */
+.lvl-0 .liquid { height: 0%; }
+.lvl-1 .liquid { height: 35%; }
+.lvl-2 .liquid { height: 65%; }
+.lvl-3 .liquid { height: 95%; }
+
+/* Burbujas animadas dentro del líquido */
+.bubble {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: rise 3.5s infinite ease-in;
+}
+
+.mmodal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  transition: opacity 0.3s ease;
+}
+
+.mmodal[aria-hidden="true"] { display: none; }
+
+.mmodal-card {
+  background: #ffffffbd;
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 85%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+}
+
+.mmodal-close {
+  border: none;
+  background: none;
+  font-size: 22px;
+  float: right;
+  cursor: pointer;
+  color: var(--morado);
+}
+
+.detalle-lista {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.detalle-item {
+  background: var(--card);
+  border-left: 5px solid var(--morado);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  text-align: left;
+  font-family: "Lora", serif;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.detalle-item small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.volver-container {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.btn-volver {
+  display: inline-block;
+  background: var(--primario);
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-volver:hover {
+  background: #e84b75;
+  transform: scale(1.05);
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 0.9; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-120px) scale(0.5); opacity: 0; }
+}
+
+@keyframes wave {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}

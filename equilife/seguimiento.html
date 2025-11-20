@@ -1,0 +1,911 @@
+  <!DOCTYPE html>
+  <html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Equilife - Seguimiento del estado de ánimo</title>
+    <meta name="description" content="Herramientas para monitorear tu estado de ánimo." />
+    <link rel="icon" href="../image/logo.png" type="image" />
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Estilos -->
+      <link rel="stylesheet" href="seguimiento.css?v=30">
+  </head>
+
+  <body class="bg-fondo">
+    <!-- ===== NAVBAR ===== -->
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="../equilife/usuario.html">🏠 Equilife</a>
+        <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('menu-open')">☰</button>
+          <nav class="menu">
+          <a href="seguimiento.html" class="active" aria-current="page">Seguimiento</a>
+          <a href="rutina.html">Mi rutina</a>
+          <a href="recursos.html">Recursos</a>
+          <a href="resumen.html">Resumen</a>
+          <a class="btn btn--light" href="../registro/logout.html">Cerrar sesión</a>
+          </nav>
+      </div>
+    </header>
+
+    <!-- ===== CONTENIDO ===== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="titulo-mood">¿Cómo te sientes hoy?</h2>
+        <p class="sub">Elige una tarjeta y cuéntanos un poco.</p>
+
+        <div class="mood-grid" id="moodGrid">
+          <button class="mood-card" data-estado="Sereno"    style="--c:#A7E8BD">🌿 Sereno</button>
+          <button class="mood-card" data-estado="Energético" style="--c:#FFE066">☀️ Energético</button>
+          <button class="mood-card" data-estado="Neutral"   style="--c:#DADADA">🌫️ Neutral</button>
+          <button class="mood-card" data-estado="Triste"    style="--c:#A1C6EA">🌧️ Triste</button>
+          <button class="mood-card" data-estado="Ansioso"   style="--c:#F6B2B8">😟 Ansioso</button>
+          <button class="mood-card" data-estado="Cansado"   style="--c:#CBB3E4">🪫 Cansado</button>
+          <button class="mood-card" data-estado="Enojado"   style="--c:#F4978E">😡 Enojado</button>
+        </div>
+      </div>
+    </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="titulo-mood">Tu frasco emocional de este mes 🫙</h2>
+      <p class="sub">
+        Así va tu bienestar emocional en <span id="mesActualLabel"></span>.
+      </p>
+
+      <div id="currentJarContainer" class="jar-layout">
+        <!-- Frasco -->
+        <div class="jar-left">
+          <img src="../image/frasco.png" alt="frasco emocional" class="jar-img">
+        </div>
+
+        <!-- Resumen y frase -->
+        <div class="jar-right">
+          <p id="resumenEmocional" class="texto-frasco">
+            Has registrado 3 días este mes. La emoción más frecuente ha sido neutral.
+          </p>
+
+          <div id="fraseDiaria" class="frase-destacada">
+            💬 “Aquí aparecerán tus mensajes motivacionales.”
+          </div>
+        </div>
+      </div>
+
+    <!-- ===== MODAL ===== -->
+    <div id="moodModal" class="mmodal" aria-hidden="true">
+      <div class="mmodal-card" role="dialog" aria-modal="true">
+        <button class="mmodal-close" id="mClose">×</button>
+        <h3 id="mTitulo">Estado:</h3>
+
+        <form id="mForm">
+          <label>¿Qué describe mejor tu sensación?
+          <input id="mDesc" type="text" list="sugerenciasDesc" placeholder="Ej: cansancio, sin motivación" maxlength="140" required>
+          <datalist id="sugerenciasDesc"></datalist>  
+          </label>
+
+          <label>¿Qué te ha afectado/ayudado más?
+            <select id="mCausa" required>
+              <option value="" disabled selected>Selecciona…</option>
+              <option>Relaciones</option>
+              <option>Trabajo/Estudios</option>
+              <option>Salud</option>
+              <option>Finanzas</option>
+              <option>Autoestima</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <label id="otraCausaLabel" style="display:none;">
+            Especifica la causa:
+            <input id="mOtraCausa" type="text" placeholder="Ingresa la causa" maxlength="80">
+          </label>
+
+          <label>Notas
+            <textarea id="mNotas" rows="3" placeholder="Explica brevemente por qué te sientes así…" required></textarea>
+          </label>
+
+          <div id="mFrase" class="ia-box hidden"></div>
+
+          <div id="mAlerta" style="
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%, -50%);
+            background:rgba(255,255,255,0.9);
+            padding:1rem 1.2rem;
+            border-radius:12px;
+            font-weight:600;
+            color:var(--morado);
+            text-align:center;
+            box-shadow:0 4px 10px rgba(0,0,0,0.15);
+            display:none;
+            z-index:10;
+            max-width:80%;
+            transition:opacity 0.3s ease;">
+          </div>
+
+
+
+          <div class="mrow">
+            <button type="submit" class="btn btn--save">Recibir mensaje ✨</button>
+            <button type="button" class="btn btn--light" id="mCancel">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== MODAL DEL GRÁFICO ===== -->
+    <div id="chartModal" class="mmodal" aria-hidden="true">
+      <div class="mmodal-card" role="dialog" aria-modal="true">
+        <button class="mmodal-close" id="chartClose">×</button>
+        <h3 class="titulo-mood">📊 Distribución emocional del mes</h3>
+        <canvas id="estadoChart"></canvas>
+        <!-- Botón de historial dentro del modal -->
+        <div style="text-align:center; margin-top:1.2rem;">
+          <a href="../equilife/sub/historial.html" class="btn btn--light">📅 Ver historial completo</a>
+        </div>
+        <!-- Botón para eliminar último registro -->
+        <div style="text-align:center; margin-top:1rem;">
+          <!-- Botón dentro del modal -->
+          <button id="btnEliminarUltimoModal" class="btn btn--light">🗑️ Deshacer último registro</button>
+        </div>
+      </div>
+    </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    import { getFirestore, doc, addDoc, collection, getDocs, getDoc, serverTimestamp, query, where, orderBy, limit, deleteDoc, onSnapshot, updateDoc
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+    import { arrayUnion } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+    import { Timestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+
+    /* ==== CONFIGURACIÓN FIREBASE ==== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTkIHwAd-Pyj6AEM9Hckyf7QpzqJuPqSQ",
+      authDomain: "equilife-66641.firebaseapp.com",
+      projectId: "equilife-66641",
+      storageBucket: "equilife-66641.appspot.com",
+      messagingSenderId: "672714055805",
+      appId: "1:672714055805:web:abc123def456ghi789"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    /* ==== VARIABLES GLOBALES ==== */
+    let UID = null;
+    let estadoActual = null;
+
+    const grid = document.getElementById("moodGrid");
+    const modal = document.getElementById("moodModal");
+    const mTitulo = document.getElementById("mTitulo");
+    const mDesc = document.getElementById("mDesc");
+    const mCausa = document.getElementById("mCausa");
+    const mOtraCausa = document.getElementById("mOtraCausa");
+    const otraCausaLabel = document.getElementById("otraCausaLabel");
+    const mNotas = document.getElementById("mNotas");
+    const mFrase = document.getElementById("mFrase");
+    const mForm = document.getElementById("mForm");
+    const mClose = document.getElementById("mClose");
+    const mCancel = document.getElementById("mCancel");
+    const sugerenciasList = document.getElementById("sugerenciasDesc");
+    const currentJarContainer = document.getElementById("currentJarContainer");
+
+    const moodColors = {
+      "Sereno": "#4CD4A0",
+      "Energético": "#FFD84E",
+      "Neutral": "#C9C9C9",
+      "Triste": "#6BA8E5",
+      "Ansioso": "#F48CA8",
+      "Cansado": "#B18DE2",
+      "Enojado": "#E65A4D"
+    };
+
+    /* ==== DETECTAR SI EL USUARIO TIENE HISTORIAL ==== */
+    async function usuarioTieneHistorial() {
+      if (!UID) return false;
+      
+      const ref = collection(doc(db, "usuarios", UID), "seguimiento");
+      const q = query(ref, limit(1));
+      const snap = await getDocs(q);
+      
+      return !snap.empty; // true si existe cualquier registro
+      }
+
+      // ==== COOLDOWN PARA REGISTRO DE EMOCIONES (en minutos) ====
+      const COOLDOWN_MINUTOS = 30;
+
+      /**
+       * Verifica si el usuario puede registrar otra emoción.
+       * Devuelve { ok: boolean, faltan: number }
+       */
+      async function verificarCooldownRegistro() {
+        if (!UID) return { ok: true, faltan: 0 };
+
+        const ref = collection(doc(db, "usuarios", UID), "seguimiento");
+        const q = query(ref, orderBy("creadoEn", "desc"), limit(1));
+        const snap = await getDocs(q);
+
+        // Si nunca ha registrado, puede guardar
+        if (snap.empty) return { ok: true, faltan: 0 };
+
+        const data = snap.docs[0].data();
+        const creadoEn = data.creadoEn;
+
+        // Si por alguna razón no hay timestamp, no bloqueamos
+        if (!creadoEn || typeof creadoEn.toMillis !== "function") {
+          return { ok: true, faltan: 0 };
+        }
+
+        const ahoraMs = Timestamp.now().toMillis();
+        const ultimoMs = creadoEn.toMillis();
+        const diffMin = (ahoraMs - ultimoMs) / 60000;
+
+        if (diffMin >= COOLDOWN_MINUTOS) {
+          return { ok: true, faltan: 0 };
+        }
+
+        const faltan = Math.ceil(COOLDOWN_MINUTOS - diffMin);
+        return { ok: false, faltan };
+      }
+
+      /* ==== VALIDAR SESIÓN ==== */
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        if (window.unsubscribe) {
+          window.unsubscribe();
+          window.unsubscribe = null;
+        }
+        location.href = "../registro/login.html";
+        return;
+      }
+
+      // ✅ Primero define el UID
+      UID = user.uid;
+      console.log("Usuario autenticado:", UID);
+
+      // ✅ Luego intenta leer Firestore
+      try {
+        const userDocRef = doc(db, "usuarios", UID);
+        console.log("Intentando leer doc:", `usuarios/${UID}`);
+        const userSnap = await getDoc(userDocRef);
+
+        if (userSnap.exists()) {
+          const data = userSnap.data();
+          console.log("Datos usuario:", data);
+
+          if (data.frasesRecientes?.length > 0) {
+            mostrarSugerencias(data.frasesRecientes);
+          }
+
+          window.ultimaFraseGuardada = data.ultimaFrase || null;
+        }
+
+        await cargarFrascoDelMes();
+        setTimeout(() => {
+          const fraseContainer = document.getElementById("fraseDiaria");
+          const fraseIAError = "💬 No se pudo generar el mensaje. Intenta de nuevo.";
+          let fraseMotivacional = window.ultimaFraseGuardada;
+          if (!fraseMotivacional || fraseMotivacional === fraseIAError) {
+            fraseMotivacional = "💬 “Aquí aparecerán tus mensajes motivacionales.”";
+          }
+          if (fraseContainer) fraseContainer.textContent = fraseMotivacional;
+        }, 400);
+
+
+
+      } catch (err) {
+        console.error("Error cargando usuario:", err);
+        mostrarAlertaModal("⚠️ Error al cargar tus datos.");
+      }
+    });
+
+      // ==== ALERTA DENTRO DEL MODAL ====
+      function mostrarAlertaModal(msg, tipo = "error") {
+        const alerta = document.getElementById("mAlerta");
+        if (!alerta) return;
+
+        alerta.textContent = msg;
+        alerta.style.display = "block";
+        alerta.style.opacity = "1";
+        alerta.style.transition = "opacity 0.3s ease";
+
+        if (tipo === "success") {
+          alerta.style.color = "#2e7d32";
+          alerta.style.backgroundColor = "rgba(46, 125, 50, 0.15)";
+        } else {
+          alerta.style.color = "var(--morado)";
+          alerta.style.backgroundColor = "rgba(255,255,255,0.9)";
+        }
+
+
+        // se oculta después de 3 segundos
+        setTimeout(() => {
+          alerta.style.opacity = "0";
+          setTimeout(() => (alerta.style.display = "none"), 300);
+        }, 3000);
+      }
+
+
+        function showPopup(msg, type = "info") {
+        const popup = document.getElementById("popup");
+        const popupMsg = document.getElementById("popup-msg");
+        if (!popup || !popupMsg) return;
+
+        popupMsg.textContent = msg;
+        popup.className = `popup ${type}`;
+        popup.setAttribute("aria-hidden", "false");
+
+        setTimeout(() => popup.setAttribute("aria-hidden", "true"), 2000);
+      }
+
+      function hexToRgba(hex, alpha = 1) {
+        const bigint = parseInt(hex.replace("#", ""), 16);
+        const r = (bigint >> 16) & 255;
+        const g = (bigint >> 8) & 255;
+        const b = bigint & 255;
+        return `rgba(${r},${g},${b},${alpha})`;
+      }
+
+      // === Mostrar sugerencias personalizadas del usuario ===
+      function mostrarSugerencias(lista) {
+        sugerenciasList.innerHTML = "";
+        lista.slice(-5).forEach(texto => {
+          const option = document.createElement("option");
+          option.value = texto;
+          sugerenciasList.appendChild(option);
+        });
+      }
+
+    /* ==== MOSTRAR MODAL ==== */
+    grid.addEventListener("click", (e) => {
+      const card = e.target.closest(".mood-card");
+      if (!card) return;
+      estadoActual = card.dataset.estado;
+      mTitulo.textContent = `Estado: ${estadoActual}`;
+      mForm.reset();
+      mFrase.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "false");
+      mDesc.focus();
+    });
+
+    [mClose, mCancel].forEach(btn => btn.addEventListener("click", () => {
+    // 🔹 Cierra el modal
+    modal.setAttribute("aria-hidden", "true");
+
+    // 🔹 Antes de cerrar completamente, refresca visualmente el frasco con burbujas del color actual
+    setTimeout(() => {
+      const bubbleLayer = document.querySelector("#currentJarContainer .bubble-layer");
+      const color = moodColors[estadoActual] || "#A7E8BD";
+      if (bubbleLayer) generarBurbujas(bubbleLayer, color);
+      }, 400);
+    }));
+
+
+      // Permitir cerrar modal manualmente (clic fuera del cuadro)
+      window.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          // 🔹 Cierra el modal
+          modal.setAttribute("aria-hidden", "true");
+
+          // 🔹 Refresca visualmente el frasco con burbujas del color actual
+          setTimeout(() => {
+            const bubbleLayer = document.querySelector("#currentJarContainer .bubble-layer");
+            const color = moodColors[estadoActual] || "#A7E8BD";
+            if (bubbleLayer) generarBurbujas(bubbleLayer, color);
+          }, 400);
+        }
+      });
+
+
+    mCausa.addEventListener("change", () => {
+      if (mCausa.value === "Otro") {
+        otraCausaLabel.style.display = "block";
+        mOtraCausa.required = true;
+      } else {
+        otraCausaLabel.style.display = "none";
+        mOtraCausa.required = false;
+        mOtraCausa.value = "";
+      }
+    });
+
+    /* ==== FRASES IA ==== */
+    function fraseIA(estado, desc) {
+      if (!estado) return "Describe tu estado para recibir un mensaje.";
+      const base = {
+        "Sereno": ["Guarda esta calma. Es tu ancla cuando todo se mueva.", "Respira y disfruta el momento presente. 🌿"],
+        "Energético": ["Canaliza esa energía en algo pequeño y significativo.", "Tu impulso es valioso. Usa un paso a la vez. ☀️"],
+        "Neutral": ["Darte espacio también es cuidarte. Hoy, suavidad.", "Un día neutro también suma. Mantén lo simple."],
+        "Triste": ["No tienes que resolverlo hoy. Permítete sentir. 💙", "La marea baja también vuelve a subir. Sé amable contigo."],
+        "Ansioso": ["Inhala 4, retén 2, exhala 6. Estás a salvo.", "Enfócate en lo controlable ahora. Un micro-paso basta."],
+        "Cansado": ["Descansar también es productividad. 😴", "Tu cuerpo pide cuidado. Un break consciente cuenta."],
+        "Enojado": ["Observa la emoción sin pelear con ella. Se irá.", "Libera tensión con 10 respiraciones lentas."]
+      };
+
+      // Frase personalizada si el usuario menciona ansiedad o respiración
+      if (estado === "Ansioso" && /respira|ansiedad|preocup/i.test(desc)) {
+        return "Respira profundo. Cada respiración te centra y calma.";
+        }
+
+        const arr = base[estado] || ["Todo pasará. Mantén la calma."];
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+
+    /* ==== GUARDAR EN FIRESTORE ==== */
+    mForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = e.submitter;
+    btn.disabled = true;
+
+    if (!UID) {
+      btn.disabled = false;
+      return;
+    }
+
+    // ==== NUEVO: verificar cooldown antes de seguir ====
+    try {
+      const cd = await verificarCooldownRegistro();
+      if (!cd.ok) {
+        mostrarAlertaModal(`⏳ Aún no puedes registrar otra emoción. Intenta de nuevo en ~${cd.faltan} min.`);
+        btn.disabled = false;
+        return;
+      }
+    } catch (err) {
+      console.error("Error verificando cooldown:", err);
+      // Si falla la verificación, por seguridad podrías dejar guardar
+      // o bloquear; aquí dejo permitir guardar:
+    }
+
+    if (!navigator.onLine) {
+      showPopup("🚫 Sin conexión. Intenta de nuevo cuando tengas internet.");
+      btn.disabled = false;
+      return;
+    }
+
+    const descripcion = mDesc.value.trim();
+    const causa = (mCausa.value === "Otro") ? mOtraCausa.value.trim() || "Otro" : mCausa.value;
+    const notas = mNotas.value.trim();
+
+
+          // ==== VALIDACIONES ====
+
+          // 1. Campos vacíos
+          if (!descripcion) {
+            mDesc.classList.add("input-error");
+            mDesc.focus();
+            mostrarAlertaModal("Por favor, describe cómo te sientes 📝");
+            setTimeout(() => mDesc.classList.remove("input-error"), 600);
+            btn.disabled = false;
+            return;
+          }
+
+          if (!notas) {
+            mNotas.classList.add("input-error");
+            mNotas.focus();
+            mostrarAlertaModal("Cuéntanos por qué te sientes así 💭");
+            setTimeout(() => mNotas.classList.remove("input-error"), 600);
+            btn.disabled = false;
+            return;
+          }
+
+
+          // 2. Validación de contenido con sentido
+          const patronTexto = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s,.!?¡¿'"-]+$/;
+          const esInvalido =
+          /^(.)\1{3,}$|[bcdfghjklmnpqrstvwxyz]{6,}|[aeiou]{6,}|[a-z]{3,}\d|[a-z]{6,}[bcdfghjklmnpqrstvwxyz]{3,}/i;
+
+
+          if (!patronTexto.test(descripcion) || esInvalido.test(descripcion)) {
+            mDesc.classList.add("input-error");
+            mostrarAlertaModal("Evita usar texto sin sentido (ej. 'asdasd', 'aaa') 📝");
+            setTimeout(() => mDesc.classList.remove("input-error"), 600);
+            btn.disabled = false;
+            return;
+          }
+
+          if (!patronTexto.test(notas) || esInvalido.test(notas) || notas.split(/\s+/).length < 3) {
+            mNotas.classList.add("input-error");
+            mostrarAlertaModal("Explica brevemente tu razón con palabras reales 💭");
+            setTimeout(() => mNotas.classList.remove("input-error"), 600);
+            btn.disabled = false;
+            return;
+          }
+
+
+        // ==== MENSAJE IA (usando backend Gemini) ====
+        let mensajeIA = "💬 Generando mensaje...";
+        try {
+          const resp = await fetch("http://localhost:4000/api/mensaje", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ estado: estadoActual, descripcion, causa, notas }),
+          });
+          const data = await resp.json();
+          mensajeIA = data.mensaje || "💬 Hoy mereces calma y cuidado.";
+        } catch (error) {
+          mensajeIA = "💬 No se pudo generar el mensaje. Intenta de nuevo.";
+        }
+
+
+        // Mostrar la frase IA fuera del modal
+        const fraseContainer = document.getElementById("fraseDiaria");
+        if (fraseContainer) {
+          fraseContainer.textContent = `💬 ${mensajeIA}`;
+        }
+
+        try {
+          // Guardar registro emocional (esto siempre)
+          await addDoc(collection(db, "usuarios", UID, "seguimiento"), {
+            estado: estadoActual,
+            descripcion,
+            causa,
+            notas,
+            mensajeIA,
+            creadoEn: serverTimestamp()
+          });
+
+          // Actualizar sugerencias personalizadas
+          const userRef = doc(db, "usuarios", UID);
+          const userSnap = await getDoc(userRef);
+          let frases = [];
+          if (userSnap.exists()) {
+            frases = userSnap.data().frasesRecientes || [];
+          }
+          await updateDoc(userRef, { frasesRecientes: arrayUnion(descripcion) });
+
+          // === SOLO actualizar ultimaFrase si NO es mensaje de error ===
+          if (mensajeIA !== "💬 No se pudo generar el mensaje. Intenta de nuevo.") {
+            await updateDoc(userRef, { ultimaFrase: mensajeIA });
+          }
+
+          frases = [...new Set([descripcion, ...frases])].slice(0, 5);
+          mostrarSugerencias(frases.slice(-5));
+
+          mostrarAlertaModal("✅ Guardado con éxito", "success");
+
+
+          // Actualizar frase visible
+          window.ultimaFraseGuardada = mensajeIA;
+          // Actualizar frase motivacional de inmediato
+          setTimeout(() => {
+            const fraseContainer = document.getElementById("fraseDiaria");
+            if (fraseContainer) {
+              fraseContainer.textContent = `💬 ${mensajeIA}`;
+              fraseContainer.style.backgroundColor = hexToRgba(moodColors[estadoActual] || "#CBB3E4", 0.15);
+            }
+          }, 200); // o incluso sin timeout
+
+          // Efecto visual del frasco
+          await new Promise(r => setTimeout(r, 800));
+          const bubbleLayer = document.querySelector("#currentJarContainer .bubble-layer");
+          const color = moodColors[estadoActual] || "#A7E8BD";
+          if (bubbleLayer) generarBurbujas(bubbleLayer, color);
+
+          // === NUEVO: Cerrar modal después de guardar ===
+          setTimeout(() => {
+            modal.setAttribute("aria-hidden", "true");
+          }, 900); // (o el tiempo que quieras esperar después del mensaje de éxito)
+
+        } catch (err) {
+          mostrarAlertaModal("Error al guardar: " + err.message);
+          // No cierres el modal aquí, así el usuario puede intentar de nuevo
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      /* ==== CARGAR FRASCO DEL MES ==== */
+      let dataMesGlobal = {}; // Datos exactos del mes actual
+
+      function cargarFrascoDelMes() {
+        const meses = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+        document.getElementById("mesActualLabel").textContent = meses[new Date().getMonth()];
+        currentJarContainer.innerHTML = "<div class='loader'></div>";
+
+        const year = new Date().getFullYear();
+        const mesActual = new Date().getMonth();
+        const fechaInicio = Timestamp.fromDate(new Date(year, mesActual, 1));
+        const fechaFin = Timestamp.fromDate(new Date(year, mesActual + 1, 1));
+
+        if (!UID) return;
+
+        const ref = collection(doc(db, "usuarios", UID), "seguimiento");
+        const q = query(
+          ref,
+          where("creadoEn", ">=", fechaInicio),
+          where("creadoEn", "<", fechaFin),
+          limit(100) // 🔹 Previene sobrecarga en meses con muchos registros
+        );
+
+
+        // Cancelar escuchas previas
+        if (window.unsubscribe) window.unsubscribe();
+
+        // Nueva escucha sincronizada
+        window.unsubscribe = onSnapshot(q, (snapshot) => {
+          // Evita mostrar datos locales o cacheados hasta que estén confirmados
+          if (snapshot.metadata.hasPendingWrites) return;
+
+          const dataMes = {};
+          snapshot.forEach(docu => {
+            const data = docu.data();
+            if (data.estado) dataMes[data.estado] = (dataMes[data.estado] || 0) + 1;
+          });
+          
+          console.log("[Seguimiento] Snapshot frasco", {
+            fromCache: snapshot.metadata.fromCache,
+            hasPendingWrites: snapshot.metadata.hasPendingWrites,
+            totalDocs: snapshot.size
+          });
+
+          renderFrasco(dataMes);
+        }, (err) => {
+          console.error("Error en tiempo real:", err);
+          mostrarAlertaModal("⚠️ Error al cargar datos del mes");
+          currentJarContainer.innerHTML = "<p>Error al cargar datos.</p>";
+        });
+      }
+
+      /* ==== RENDERIZAR FRASCO ==== */
+      function renderFrasco(dataMes) {
+        currentJarContainer.innerHTML = ""; // limpiar todo antes de reconstruir
+
+        if (!dataMes || Object.keys(dataMes).length === 0) {
+        currentJarContainer.innerHTML = `
+          <p style="text-align:center;color:var(--c6)">
+            Aún no has registrado emociones este mes.
+          </p>
+          <div id="historialLinkContainer" style="text-align:center;margin-top:1.4rem;"></div>
+        `;
+
+        // Mostrar botón de historial SOLO si tiene registros anteriores
+        usuarioTieneHistorial().then(tiene => {
+          if (tiene) {
+            document.getElementById("historialLinkContainer").innerHTML = `
+              <a href="../equilife/sub/historial.html" class="btn btn--light">
+                📅 Ver historial completo
+              </a>
+            `;
+          }
+        });
+        return;
+      }
+
+
+        dataMesGlobal = { ...dataMes };
+
+        // Contenedor general en dos columnas
+        const jarLayout = document.createElement("div");
+        jarLayout.className = "jar-layout";
+
+        // --- LADO IZQUIERDO (frasco) ---
+        const jarLeft = document.createElement("div");
+        jarLeft.className = "jar-left";
+        jarLeft.innerHTML = `
+          <img src="../image/frasco.png" alt="frasco emocional" class="jar-img">
+          <div class="jar-fill"></div>
+          <div class="bubble-layer"></div>
+        `;
+
+        // --- LADO DERECHO (texto + frase) ---
+        const jarRight = document.createElement("div");
+        jarRight.className = "jar-right";
+
+        // Calcular totales
+        let total = 0, max = 0, dominante = "";
+        for (const [estado, cant] of Object.entries(dataMes)) {
+          total += cant;
+          if (cant > max) { max = cant; dominante = estado; }
+        }
+
+        const porcentaje = Math.min((total / 31) * 100, 100);
+        const colorBase = moodColors[dominante] || "#CBB3E4";
+
+        // Animar líquido
+        const fill = jarLeft.querySelector(".jar-fill");
+        fill.style.setProperty("--color-liquido", colorBase);
+        fill.style.height = "0%";
+        setTimeout(() => (fill.style.height = `${porcentaje}%`), 300);
+        fill.style.animation = "wave 5s ease-in-out infinite, shimmer 8s ease-in-out infinite";
+
+        // Burbujas animadas
+        setTimeout(() => generarBurbujas(jarLeft.querySelector(".bubble-layer"), colorBase), 800);
+
+        // Texto descriptivo
+        const msg = document.createElement("p");
+        msg.className = "texto-frasco";
+        if (total > 1 && max >= 2)
+          msg.textContent = `Has registrado ${total} días este mes. La emoción más frecuente ha sido ${dominante.toLowerCase()}.`;
+        else if (total === 1)
+          msg.textContent = `Has registrado ${total} día este mes con estado ${dominante.toLowerCase()}.`;
+        else
+          msg.textContent = `Has registrado ${total} días este mes. Aún no hay una emoción predominante.`;
+
+        // Frase diaria
+        const fraseContainer = document.createElement("div");
+        fraseContainer.id = "fraseDiaria";
+        fraseContainer.className = "frase-destacada";
+        fraseContainer.textContent = window.ultimaFraseGuardada
+          ? `💬 ${window.ultimaFraseGuardada}`
+          : "💬 “Aquí aparecerán tus mensajes motivacionales.”";
+        fraseContainer.style.backgroundColor = hexToRgba(colorBase, 0.15);
+
+        // Ensamblar lado derecho
+        jarRight.appendChild(msg);
+        jarRight.appendChild(fraseContainer);
+
+        // Ensamblar layout completo
+        jarLayout.appendChild(jarLeft);
+        jarLayout.appendChild(jarRight);
+        currentJarContainer.appendChild(jarLayout);
+      }
+
+      /* ==== MOSTRAR GRÁFICO ==== */
+      let chartInstance = null;
+
+      /* ==== MOSTRAR Y ACTUALIZAR GRÁFICO ==== */
+      function mostrarGraficoMes() {
+        const modal = document.getElementById("chartModal");
+        const closeBtn = document.getElementById("chartClose");
+        const ctx = document.getElementById("estadoChart");
+
+        modal.setAttribute("aria-hidden", "false");
+        closeBtn.onclick = () => modal.setAttribute("aria-hidden", "true");
+
+        actualizarGraficoMes();
+      }
+
+      function actualizarGraficoMes() {
+        const ctx = document.getElementById("estadoChart");
+        if (!ctx) return;
+
+        const labels = Object.keys(dataMesGlobal);
+        const values = Object.values(dataMesGlobal);
+        const colors = labels.map(e => moodColors[e] || "#ccc");
+
+          if (chartInstance) {
+            // actualiza los datos y colores existentes
+            chartInstance.data.labels = Object.keys(dataMesGlobal);
+            chartInstance.data.datasets[0].data = Object.values(dataMesGlobal);
+            chartInstance.data.datasets[0].backgroundColor =
+                chartInstance.data.labels.map(e => moodColors[e] || "#ccc");
+            chartInstance.update(); // redibuja con la nueva información
+          } else {
+            // crea el gráfico solo una vez
+            chartInstance = new Chart(ctx, {
+              type: "doughnut",
+              data: {
+                labels: Object.keys(dataMesGlobal),
+                datasets: [{
+                  data: Object.values(dataMesGlobal),
+                  backgroundColor: Object.keys(dataMesGlobal).map(e => moodColors[e] || "#ccc"),
+                  borderWidth: 1
+                }]
+              },
+              options: {
+                plugins: {
+                  legend: { position: "bottom", labels: { font: { family: "Lora" } } }
+                }
+              }
+            });
+          }
+        }
+      /* ==== ELIMINAR ÚLTIMO REGISTRO (FUNCIONAL Y ACTUALIZA INSTANTE) ==== */
+      const botonesEliminar = [
+        document.getElementById("btnEliminarUltimoFrasco"),
+        document.getElementById("btnEliminarUltimoModal")
+      ].filter(Boolean);
+
+      botonesEliminar.forEach(btn => {
+
+        btn.addEventListener("click", async () => {
+          if (!UID) return;
+
+          const confirmar = confirm("¿Seguro que deseas eliminar tu último registro emocional?");
+          if (!confirmar) return;
+
+          btn.disabled = true;
+          setTimeout(() => btn.disabled = false, 2500);
+
+          try {
+            const ref = collection(doc(db, "usuarios", UID), "seguimiento");
+            const q = query(ref, orderBy("creadoEn", "desc"), limit(1));
+            const snap = await getDocs(q);
+
+            if (snap.empty) {
+              mostrarAlertaModal("⚠️ No hay registros para eliminar.");
+              return;
+            }
+
+            const ultimoDoc = snap.docs[0];
+            await deleteDoc(ultimoDoc.ref);
+
+            mostrarAlertaModal("🗑️ Último registro eliminado correctamente.");
+
+            // === EFECTO VISUAL: burbujas descendiendo + líquido bajando ===
+            const bubbleLayer = document.querySelector(".bubble-layer");
+            const fill = document.querySelector('.jar-fill');
+              if (fill) {
+                fill.classList.add('updated');
+                setTimeout(() => fill.classList.remove('updated'), 1200);
+              }
+
+
+            if (bubbleLayer) {
+              for (let i = 0; i < 10; i++) {
+                const bubble = document.createElement("div");
+                bubble.className = "bubble down";
+                bubble.style.left = Math.random() * 80 + "%";
+                const size = Math.random() * 8 + 6;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                const colorFrasco = getComputedStyle(document.querySelector('.jar-fill')).getPropertyValue('--color-liquido') || "#F6B2B8";
+                bubble.style.background = colorFrasco.trim();
+                bubble.style.animationDelay = `${Math.random()}s`;
+                bubbleLayer.appendChild(bubble);
+                setTimeout(() => bubble.remove(), 3000);
+              }
+            }
+
+            if (fill) {
+              const currentPercent = parseFloat(fill.style.height) || 0;
+              fill.style.transition = "height 1.5s ease-in-out";
+              fill.style.height = `${Math.max(currentPercent - 8, 0)}%`;
+            }
+
+          } catch (err) {
+            console.error(`[Seguimiento] ${err.code}: ${err.message}`);
+            mostrarAlertaModal("❌ Error al eliminar el registro.");
+          }
+        });
+      });
+
+
+      /* ==== BURBUJAS NORMALES ==== */
+      function generarBurbujas(container, color = "#A7E8BD", cantidad = 6) {
+        if (!container) return;
+        container.querySelectorAll(".bubble").forEach(b => b.remove());
+        for (let i = 0; i < cantidad; i++) {
+          const bubble = document.createElement("div");
+          bubble.className = "bubble";
+          bubble.style.left = Math.random() * 80 + "%";
+          const size = Math.random() * 8 + 6;
+          bubble.style.width = `${size}px`;
+          bubble.style.height = `${size}px`;
+          bubble.style.background = hexToRgba(color, 0.7);
+          bubble.style.animationDelay = `${Math.random() * 1.5}s`;
+          container.appendChild(bubble);
+          setTimeout(() => bubble.remove(), 3500);
+        }
+      }
+
+// === Abrir modal de gráfica al hacer clic en el frasco ===
+document.addEventListener("click", (e) => {
+  const frasco = e.target.closest(".jar-left");
+  if (frasco && dataMesGlobal && Object.keys(dataMesGlobal).length > 0) {
+    mostrarGraficoMes();
+  }
+});
+
+
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.getAttribute("aria-hidden") === "false") {
+          modal.setAttribute("aria-hidden", "true");
+        }
+      });
+
+  </script>
+      <div id="popup" class="popup" aria-live="polite" aria-hidden="true">
+        <p id="popup-msg">✅ Guardado con éxito</p>
+      </div>
+    </body>
+  </html>

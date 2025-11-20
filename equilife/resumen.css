@@ -1,0 +1,358 @@
+:root{
+   --primario: #FFB3BA;      /* rosa pastel */
+  --secundario: #B5EAD7;    /* verde agua pastel */
+  --acento: #C9C9FF;        /* lavanda suave */
+  --fondo: #FFF0F5;         /* fondo muy suave tipo lavanda claro */
+  --primario:#FD5C87;     /* rosa acento */
+  --secundario:#01C7E8;   /* turquesa */
+  --amarillo:#FEBE51;
+  --rosa-claro:#FDC7CC;
+  --lila:#C995D8;
+  --morado:#8B6BAA;
+  --azul-300:#77C3E9;
+  --azul-100:#BCC5F5;
+    --c1:#FEBE51; --c2:#01C7E8; --c3:#77C3E9; --c4:#8391D6; --c5:#BCC5F5;
+    --c6:#8B6BAA; --c7:#C995D8; --c8:#F4ECF5; --c9:#FD5C87; --c10:#FDC7CC;
+    --ink:#1d1d1f; --muted:#5f6570; --card:#fff; --ring:rgba(0,0,0,.08);
+
+    /* extras */
+  --texto:#333333;
+  --fondo:#FAFAFA;
+  --blanco:#ffffff;
+}
+/* Reset y utilidades */
+*{
+    margin:0;padding:0;
+    box-sizing:border-box;
+}
+
+.container{
+    width:90%;max-width:
+    1200px;
+    margin:0 auto;
+}
+
+.section{
+    padding:clamp(0.5rem,3vw,2rem) 0;
+}
+/* Base botón (se usa con .btn--light, .btn--xl, .btn--ghost) */
+.btn{
+    display:inline-block;
+    padding:.8em 1.5em;
+    border-radius:8px;
+    font-weight:600;
+    text-decoration:none;
+    transition:.3s;cursor:pointer;
+}
+
+ *{box-sizing:border-box}
+html, body {
+  min-height: 100%;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+body {
+    font-family:'Lora',serif;
+    color:var(--texto);
+    /*background:var(--fondo);*/
+  background:
+    radial-gradient(1200px 800px at 10% -10%, var(--c10) 0%, transparent 60%),
+    radial-gradient(800px 600px at 110% 10%, var(--c7) 0%, transparent 55%);
+}
+
+/* ======================== NAVBAR ======================== */
+header.nav {
+  background: linear-gradient(135deg, var(--primario), var(--secundario));
+  color: var(--blanco);
+  padding: 1em 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;          /* Muy grueso */
+  font-size: 1.8rem;         /* Ajusta al tamaño que quieras */
+  letter-spacing: -0.5px;    /* Compacta un poco */
+  color: var(--blanco);      /* Para que resalte sobre el fondo */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.brand:hover {
+  color: var(--amarillo);    /* Cambio elegante al pasar el mouse */
+}
+
+/* Menú */
+.menu {
+  display: flex;
+  gap: 1.5em;
+  align-items: center;
+}
+
+.menu a {
+  font-family: 'Lora', serif;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 1rem;
+  color: var(--blanco);
+  transition: color 0.3s ease;
+}
+
+.menu a:hover {
+  color: var(--amarillo);
+}
+
+/* Botones dentro del nav */
+.menu .btn {
+  background-color: var(--amarillo);
+  color: var(--texto);
+  padding: 0.5em 1.2em;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.menu .btn--light {
+  font-family: 'Lora', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.menu .btn--light:hover {
+  background-color: var(--blanco);
+  color: var(--primario);
+}
+
+/* Botón hamburguesa (oculto en desktop) */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--blanco);
+}
+.container-resumen-main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem 1rem;
+}
+
+.resumen-main h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--primario);
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title-resumen {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 900;
+  text-align: center;
+  margin: 12px 0 26px;
+  background: linear-gradient(90deg, var(--c10), var(--c5), var(--c2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.card-resumen {
+  position: relative;
+  background: var(--card);
+  padding: 1.6rem;
+  border-radius: 20px;
+  border: 1px solid #eef0f6;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  outline: none;
+  cursor: pointer;
+}
+
+.card-resumen:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .10);
+  border-color: var(--azul-100);
+}
+
+.card-resumen:focus-visible {
+  box-shadow: 0 0 0 3px rgba(131,145,214,.35);
+}
+
+.card-resumen h3 { font-size: 1.25rem; margin: .25rem 0 .35rem; }
+.card-resumen p { color: var(--muted); }
+
+.card-resumen .emoji {
+  font-size: 2.4rem;
+  margin-bottom: 0.7rem;
+  display: block;
+}
+
+.card-resumen.expanded {
+  z-index: 5;
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.detalle-flotante {
+  position: absolute;
+  inset: -10px;
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #e9ecf8;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
+  padding: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.card-resumen.expanded .detalle-flotante {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.close-float {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e6e8f0;
+  background: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.close-float:hover {
+  background: #fafbff;
+}
+
+canvas#grafica-estados {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+#lista-actividades,
+.detalle-flotante ul {
+  list-style: none;
+  padding-left: 1em;
+  margin: 0;
+}
+
+#lista-actividades li,
+.detalle-flotante ul li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #eef0f6;
+}
+
+#lista-actividades li::before {
+  content: "🌱";
+}
+
+.detalle-flotante ul li::before {
+  content: "🌟 ";
+  margin-right: 0.3em;
+}
+
+.detalle-flotante ul#actividades-negativas li::before {
+  content: "⚠️ ";
+}
+
+.badge {
+  margin-left: auto;
+  background: var(--c5);
+  color: #222;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: .8rem;
+}
+
+/* --- Consejo de hoy: estilo nuevo --- */
+
+.consejo-titulo h4 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #6b4fa1;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+#consejo-dia {
+  background: linear-gradient(145deg, #ffffff, #f7f0ff);
+  padding: 18px 20px;
+  border-radius: 14px;
+  font-size: 1rem;
+  color: #4c3b73;
+  line-height: 1.6;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.1);
+  animation: fadeIn 0.6s ease-out;
+  border-left: 5px solid #c8a8ff;
+}
+
+.pdf-section {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.btn-pdf {
+  background: linear-gradient(135deg, #8B6BAA, #FD5C87);
+  color: white;
+  padding: 14px 26px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+}
+
+.btn-pdf:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+}
+
+
+/* Animación suave */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .resumen-main h1 {
+    font-size: 1.7rem;
+  }
+}

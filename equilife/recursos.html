@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Equilife - Bienestar mental</title>
+        <!-- Descripción para buscadores (SEO) -->
+        <meta name="description" content="Herramientas para monitorear tu estado de ánimo." />
+        <link rel="icon" href="../image/logo.png" type="image" />
+         <!-- Fuente Inter -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+        <!-- Estilos -->
+        <link rel="stylesheet" href="recursos.css?v=2">
+    </head>
+    <body class="bg-fondo">
+        <!-- NAV -->
+        <header class="nav">
+            <div class="container nav-inner">
+                <a class="brand" href="../equilife/usuario.html">🏠 Equilife </a>
+                <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('menu-open')">☰</button>
+                <nav class="menu">
+                    <a href="seguimiento.html">Seguimiento</a>
+                    <a href="rutina.html">Mi rutina</a>
+                    <a href="recursos.html">Recursos</a>
+                    <a href="resumen.html">Resumen</a>
+                    <a class="btn btn--light" href="../registro/logout.html">Cerrar sesión</a>
+                </nav>
+            </div>
+        </header>
+  <main class="container recursos-main">
+    <h1>Recursos personalizados</h1>
+
+    <!-- Recomendación personalizada -->
+    <section class="recomendacion" id="recomendacion-personal">
+      <h2>🌈 Recomendación para ti</h2>
+      <div id="mensaje-recomendacion">Analizando tu estado de ánimo...</div>
+      <a href="seguimiento.html" class="btn btn--color">Ir a seguimiento de ánimo</a>
+    </section>
+
+    <section class="recomendacion" id="rutina-ia-section">
+      <h2>✨ Tu rutina personalizada</h2>
+      <p id="rutina-ia-estado">Generando tu rutina según tu estado...</p>
+      <div id="rutina-ia-contenedor" class="grid-recursos"></div>
+    </section>
+
+    <!-- Filtros -->
+    <div class="filtros" id="filtros-recursos">
+      <button class="filtro" data-tipo="todos">Todos</button>
+      <button class="filtro" data-tipo="visual">Visual</button>
+      <button class="filtro" data-tipo="auditivo">Auditivo</button>
+      <button class="filtro" data-tipo="interactivo">Interactivo</button>
+    </div>
+
+    <section class="grid-recursos" id="grid-recursos">
+
+      <!-- Las tarjetas se insertan con JS -->
+    </section>
+  </main>
+
+    <div id="modal-tension" class="modal oculto">
+    <div class="modal-content">
+      <h2>Antes de continuar…</h2>
+      <p id="mensaje-modal-ia">Tomemos un momento para liberar tensión.</p>
+
+      <button id="btn-ejercicio" class="btn btn--color">Realizar ejercicio</button>
+      <button id="btn-skip" class="btn btn--light">Omitir</button>
+    </div>
+  </div>
+
+    <script type="module">
+    /* ================================
+      1. IMPORTS FIREBASE
+    ================================ */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      limit,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+
+    /* ================================
+      2. CONFIG
+    ================================ */
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTkIHwAd-Pyj6AEM9Hckyf7QpzqJuPqSQ",
+      authDomain: "equilife-66641.firebaseapp.com",
+      projectId: "equilife-66641",
+      storageBucket: "equilife-66641.appspot.com",
+      messagingSenderId: "672714055805",
+      appId: "1:672714055805:web:abc123def456ghi789"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth();
+    const db = getFirestore();
+
+
+    /* ================================
+      3. OBTENER ÚLTIMO ESTADO
+    ================================ */
+    async function obtenerEstadoDesdeFirestore() {
+      return new Promise((resolve) => {
+        onAuthStateChanged(auth, async (user) => {
+          if (!user) return resolve(null);
+
+          const colRef = collection(db, "usuarios", user.uid, "seguimiento");
+          const q = query(colRef, orderBy("creadoEn", "desc"), limit(1));
+          const snapshot = await getDocs(q);
+
+          if (!snapshot.empty) {
+            const ultimo = snapshot.docs[0].data();
+            resolve({
+              estado: ultimo.estado.toLowerCase(),
+              mensajeIA: ultimo.mensajeIA || null
+            });
+          } else {
+            resolve(null);
+          }
+        });
+      });
+    }
+
+
+    /* ================================
+      4. RECOMENDACIÓN
+    ================================ */
+    const mensajeRecomendacion = document.getElementById("mensaje-recomendacion");
+
+    const recomendaciones = {
+      feliz: "¡Sigue así! Puedes probar algo creativo o compartir tu felicidad en comunidad.",
+      bien: "Refuerza tu bienestar con una sesión de meditación o respiración.",
+      meh: "¿Un poco desanimado? Prueba una visualización o ejercicio interactivo.",
+      mal: "Parece que necesitas calma. Te recomendamos música relajante o respiración guiada.",
+      cansado: "Tu cuerpo necesita un respiro. Te recomiendo descanso consciente y ejercicios suaves."
+    };
+
+    async function cargarRecomendacion() {
+      const datos = await obtenerEstadoDesdeFirestore();
+
+      if (datos && datos.estado) {
+        mensajeRecomendacion.innerHTML = `
+          ${recomendaciones[datos.estado] || "Te acompañamos en tu proceso."}
+          <br><br>
+          <strong>Según tu estado de ánimo: ${datos.estado.charAt(0).toUpperCase() + datos.estado.slice(1)}</strong>
+        `;
+      } else {
+        mensajeRecomendacion.textContent = "Explora libremente los recursos que tenemos para ti.";
+      }
+    }
+
+
+
+    /* ================================
+      5. RECURSOS NORMALES
+    ================================ */
+    const recursos = [
+      {
+        titulo: "Respiración 4-7-8",
+        tipo: "auditivo",
+        dur: "5 min",
+        desc: `Inhala 4 segundos, mantén 7, exhala 8. Hazlo 4 veces seguidas.<br><br>
+              <a href='https://www.youtube.com/watch?v=YRPh_GaiL8s' target='_blank'>Ir a guía</a>`
+      },
+      {
+        titulo: "Meditación guiada",
+        tipo: "auditivo",
+        dur: "10 min",
+        desc: `Sigue esta meditación corta para relajarte.<br><br>
+              <a href='https://www.youtube.com/watch?v=z6X5oEIg6Ak' target='_blank'>Ver video</a>`
+      },
+      {
+        titulo: "Música relajante",
+        tipo: "auditivo",
+        dur: "30+ min",
+        desc: `Escucha música ambiente, lluvia, mar y más.<br><br>
+              <a href='https://www.youtube.com/watch?v=1ZYbU82GVz4' target='_blank'>Escuchar ahora</a>`
+      },
+      {
+        titulo: "Video motivacional",
+        tipo: "visual",
+        dur: "3 min",
+        desc: "Corto video para empezar tu día con energía."
+      },
+      {
+        titulo: "Reto interactivo",
+        tipo: "interactivo",
+        dur: "7 min",
+        desc: "Juego de respiración consciente paso a paso."
+      }
+    ];
+
+    const contenedorRecursos = document.getElementById("grid-recursos");
+
+    function renderizar(filtro = "todos") {
+      contenedorRecursos.innerHTML = "";
+      const filtrados =
+        filtro === "todos"
+          ? recursos
+          : recursos.filter((r) => r.tipo === filtro);
+
+      filtrados.forEach((r) => {
+        const card = document.createElement("div");
+        card.className = "card-recurso animate";
+        card.innerHTML = `
+          <h4>${r.titulo}</h4>
+          <p><strong>Duración:</strong> ${r.dur}</p>
+          <p>${r.desc}</p>
+        `;
+        contenedorRecursos.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".filtro").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filtro").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderizar(btn.dataset.tipo);
+      });
+    });
+
+
+    /* ================================
+      6. RUTINA IA + MENSAJE IA
+    ================================ */
+    async function generarRutinaIA() {
+      const datos = await obtenerEstadoDesdeFirestore();
+      const mensajeEstado = document.getElementById("rutina-ia-estado");
+
+      if (!datos) {
+        document.getElementById("filtros-recursos").style.display = "flex";
+        document.getElementById("grid-recursos").style.display = "grid";
+        mensajeEstado.textContent = "Aún no has registrado tu estado de ánimo hoy.";
+        return;
+      }
+
+      const estado = datos.estado;
+      const mensajeIA = datos.mensajeIA;
+
+      // Ocultar recursos normales
+      document.getElementById("filtros-recursos").style.display = "none";
+      document.getElementById("grid-recursos").style.display = "none";
+
+      mensajeEstado.textContent = "Generando rutina según cómo te sientes hoy…";
+
+      try {
+        const res = await fetch("http://localhost:4000/ia/rutina", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ estado })
+        });
+
+        const data = await res.json();
+
+        mostrarRutinaGenerada(data.rutina, mensajeIA);
+
+      } catch (e) {
+        mensajeEstado.textContent = "No se pudo generar la rutina.";
+      }
+    }
+
+    function mostrarRutinaGenerada(rutina, mensajeIA = null) {
+      const contenedorIA = document.getElementById("rutina-ia-contenedor");
+      contenedorIA.innerHTML = "";
+
+      // Tarjeta del mensaje emocional IA del seguimiento
+      if (mensajeIA) {
+        const cardMensaje = document.createElement("div");
+        cardMensaje.className = "card-recurso animate";
+        cardMensaje.innerHTML = `
+          <h4>🧠 Mensaje para ti</h4>
+          <p>${mensajeIA}</p>
+        `;
+        contenedorIA.appendChild(cardMensaje);
+      }
+
+      rutina.forEach((act) => {
+        const linkLimpio = act.link ? act.link.trim().replace(/^"|"$/g, "") : null;
+
+        const card = document.createElement("div");
+        card.className = "card-recurso animate";
+        card.innerHTML = `
+          <h4>${act.actividad}</h4>
+          <p><strong>Duración:</strong> ${act.duracion}</p>
+          <p><strong>Tipo:</strong> ${act.tipo}</p>
+          <p>${act.descripcion}</p>
+          ${linkLimpio ? `<p><a href="${linkLimpio}" target="_blank">Ir al recurso</a></p>` : ""}
+        `;
+        contenedorIA.appendChild(card);
+      });
+
+      document.getElementById("rutina-ia-estado").textContent = "Aquí tienes tu rutina:";
+    }
+
+
+
+    /* ================================
+      7. CARGA INICIAL
+    ================================ */
+    window.onload = () => {
+      renderizar();
+      cargarRecomendacion();
+      generarRutinaIA();
+    };
+    </script>
+  </body>
+</html>

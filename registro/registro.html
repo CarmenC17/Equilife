@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Equilife — Registro</title>
+  <meta name="description" content="Crea tu cuenta de Equilife." />
+  <link rel="icon" href="../image/logo.png" type="image" />  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../main.css">
+  <link rel="stylesheet" href="registro.css">
+
+</head>
+<body class="bg-fondo">
+
+  <div id="fb-root"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="topline">
+        <a class="logo" href="../index.html" title="Inicio">🏠 Equilife</a>
+        <div id="alert-info" class="alert-info">Haz clic en “Equilife” arriba para regresar a la página principal.</div>
+        <div class="auth">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></div>
+      </div>
+
+      <div class="grid">
+        <!-- Lado ilustración -->
+        <aside class="left">
+          <div class="panel">
+            <img class="panel-img" src="https://psicolaria.com/wp-content/uploads/2022/10/shutterstock_2139854935-1024x731.jpg" alt="Ilustración de bienestar y calma" />
+            <div class="panel-overlay"></div>
+            <div class="badge badge-rotating" id="badge-rot" aria-live="polite">
+              <span class="badge-emoji" aria-hidden="true">🌿</span>
+              <strong class="badge-title">Tu bienestar, paso a paso</strong>
+              <small class="badge-sub">con calma y claridad ✨</small>
+            </div>
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+          </div>
+        </aside>
+
+        <!-- Lado formulario -->
+        <main class="right">
+          <h1>Crea tu cuenta</h1>
+          <form id="form-registro">
+    <div class="row">
+      <label class="field">
+        <span>Nombre</span>
+        <input type="text" id="nombre" name="nombre"
+              placeholder="Tu nombre" required maxlength="80">
+      </label>
+
+      <label class="field">
+        <span>Apellidos</span>
+        <input type="text" id="apellido" name="apellido"
+              placeholder="Tus apellidos" required maxlength="120">
+      </label>
+    </div>
+
+    <div class="row">
+      <label class="field">
+        <span>Correo</span>
+        <input type="email" id="email" name="email"
+              placeholder="tu@email.com" required maxlength="120">
+      </label>
+
+      <label class="field">
+        <span>Fecha de nacimiento</span>
+        <input type="date" id="fecha" name="fecha" required>
+        <small class="hint">Debes tener al menos 13 años.</small>
+      </label>
+    </div>
+
+    <div class="row">
+      <label class="field">
+        <span>¿Cómo te identificas?</span>
+        <select id="genero" name="genero" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="Femenino">Femenino</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <label class="field pass">
+        <span>Contraseña</span>
+        <input type="password" id="pass" name="contraseña" required minlength="6">
+        <button class="toggle" type="button" data-for="pass" aria-label="Mostrar contraseña">👁</button>
+      </label>
+
+      <label class="field pass">
+        <span>Confirmar contraseña</span>
+        <input type="password" id="pass2" name="confirmar_contraseña" required minlength="6">
+        <button class="toggle" type="button" data-for="pass2" aria-label="Mostrar contraseña">👁</button>
+      </label>
+    </div>
+
+    <!-- === BLOQUE FINAL OAuth + Términos + Botón === -->
+    <div class="oauth">
+      <a class="oauth-btn google" href="#">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.6 32.6 29.3 36 24 36 17.4 36 12 30.6 12 24S17.4 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c10 0 19-7.3 19-20 0-1.2-.1-2.1-.4-3.5z"/>
+          <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.4 16.3 18.8 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4c-7.7 0-14.3 4.3-17.7 10.7z"/>
+          <path fill="#4CAF50" d="M24 44c5.2 0 10.1-2 13.6-5.4L31.6 33c-2.1 1.6-4.8 2.6-7.6 2.6-5.3 0-9.8-3.4-11.4-8.1l-6.6 5.1C9.6 39.6 16.2 44 24 44z"/>
+          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1.3 3.8-5.1 6.5-9.3 6.5-5.3 0-9.8-3.4-11.4-8.1l-6.6 5.1C9.6 39.6 16.2 44 24 44c10 0 19-7.3 19-20 0-1.2-.1-2.1-.4-3.5z"/>
+        </svg>
+        Continuar con Google
+      </a>
+
+      <label class="terms">
+        <input type="checkbox" id="terms" name="terms" required>
+        <span>Acepto los <a href="#" id="abrir-terminos">Términos y Condiciones</a></span>
+      </label>
+
+      <button class="btn btn--block" type="submit">Crear cuenta</button>
+    </div>
+  </form>
+
+          </main>
+        </div>
+      </div>
+    </div>
+
+  <!-- MODAL: Términos y Condiciones -->
+  <div id="modal-terminos" class="modal" aria-hidden="true">
+    <div class="modal-content modal-card" role="dialog" aria-modal="true">
+      <button class="close" aria-label="Cerrar">×</button>
+      <h2>Términos y Condiciones</h2>
+      <div class="modal-body" style="max-height: 50vh; overflow-y: auto; padding-right: 1rem;">
+        <p>Gracias por utilizar Equilife. Al acceder a nuestra plataforma, aceptas los siguientes términos:</p>
+        <ul>
+          <li>🔐 Tu información personal se usa únicamente para personalizar tu experiencia de bienestar.</li>
+          <li>📊 Esta plataforma está en fase demo. Los datos no se almacenan en servidores reales.</li>
+          <li>🧠 Los recursos no sustituyen atención profesional. Para casos clínicos, consulta a un especialista.</li>
+          <li>📱 Equilife puede utilizar notificaciones, recordatorios o interacciones según tu configuración.</li>
+          <li>🎓 Este proyecto fue desarrollado con fines académicos como parte de un seminario profesional.</li>
+        </ul>
+        <p>Para más información, puedes escribirnos a <a href="mailto:equilife@soporte.com">equilife@soporte.com</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts necesarios -->
+  <script>
+    // Mostrar/ocultar contraseña
+    document.querySelectorAll('.toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-for');
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.type = input.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    // Ocultar banner informativo
+    document.addEventListener("DOMContentLoaded", () => {
+      const alert = document.getElementById("alert-info");
+      if (alert) {
+        setTimeout(() => {
+          alert.classList.add("hidden");
+        }, 5000);
+      }
+    });
+
+    // Modal de términos y condiciones
+    document.addEventListener("DOMContentLoaded", () => {
+      const abrir = document.getElementById("abrir-terminos");
+      const modal = document.getElementById("modal-terminos");
+      const cerrar = modal.querySelector(".close");
+
+      abrir.addEventListener("click", (e) => {
+        e.preventDefault();
+        modal.setAttribute("aria-hidden", "false");
+      });
+
+      cerrar.addEventListener("click", () => {
+        modal.setAttribute("aria-hidden", "true");
+      });
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.setAttribute("aria-hidden", "true");
+        }
+      });
+    });
+
+    // Badge rotativo
+    (function () {
+      const node = document.getElementById('badge-rot');
+      if (!node) return;
+
+      const elEmoji = node.querySelector('.badge-emoji');
+      const elTitle = node.querySelector('.badge-title');
+      const elSub = node.querySelector('.badge-sub');
+
+      const FRASES = [
+        { e: '🌿', t: 'Tu bienestar, paso a paso', s: 'con calma y claridad ✨' },
+        { e: '🌸', t: 'Respira, crece y brilla', s: 'a tu propio ritmo ✨' },
+        { e: '💫', t: 'Cuidemos tu mente', s: 'cada día, con cariño' },
+        { e: '☀️', t: 'Hoy es un buen comienzo', s: 'pequeños hábitos, gran cambio' },
+        { e: '🌙', t: 'Pausa y sigue', s: 'tu equilibrio importa' }
+      ];
+
+      let i = 0;
+      function swap() {
+        elTitle.classList.add('badge-out');
+        elSub.classList.add('badge-out');
+
+        setTimeout(() => {
+          i = (i + 1) % FRASES.length;
+          const f = FRASES[i];
+          elEmoji.textContent = f.e;
+          elTitle.textContent = f.t;
+          elSub.textContent = f.s;
+
+        elTitle.classList.remove('badge-out');
+        elTitle.classList.add('badge-in');
+        elSub.classList.remove('badge-out');
+        elSub.classList.add('badge-in');
+
+          setTimeout(() => {
+            elTitle.classList.remove('badge-in');
+            elSub.classList.remove('badge-in');
+          }, 480);
+        }, 220);
+      }
+
+      setInterval(swap, 5000);
+    })();
+    </script>
+      <!-- Script Firebase -->
+       <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Rellenar valores si existen en localStorage
+    const nombre = localStorage.getItem("prefill_nombre");
+    const apellido = localStorage.getItem("prefill_apellido");
+    const email = localStorage.getItem("prefill_email");
+
+    if (nombre) document.getElementById("nombre").value = nombre;
+    if (apellido) document.getElementById("apellido").value = apellido;
+    if (email) document.getElementById("email").value = email;
+
+    // Limpieza para que no queden guardados
+    localStorage.removeItem("prefill_nombre");
+    localStorage.removeItem("prefill_apellido");
+    localStorage.removeItem("prefill_email");
+  });
+</script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { 
+      getAuth, 
+      createUserWithEmailAndPassword, 
+      updateProfile, 
+      signInWithEmailAndPassword, 
+      GoogleAuthProvider, 
+      signInWithPopup 
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    import { 
+      getFirestore, 
+      doc, 
+      getDoc, 
+      setDoc, 
+      serverTimestamp 
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    // Configuración Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTkIHwAd-Pyj6AEM9Hckyf7QpzqJuPqSQ",
+      authDomain: "equilife-66641.firebaseapp.com",
+      projectId: "equilife-66641",
+      storageBucket: "equilife-66641.appspot.com",
+      messagingSenderId: "672714055805",
+      appId: "1:672714055805:web:abc123def456ghi789"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Registro con correo/contraseña
+    const form = document.getElementById("form-registro");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre   = document.getElementById("nombre").value.trim();
+      const apellido = document.getElementById("apellido").value.trim();
+      const email    = document.getElementById("email").value.trim();
+      const fecha    = document.getElementById("fecha").value;
+      const genero   = document.getElementById("genero").value;
+      const pass     = document.getElementById("pass").value;
+      const pass2    = document.getElementById("pass2").value;
+      const terms    = document.getElementById("terms").checked;
+
+      if (!terms) { alert("Debes aceptar los términos"); return; }
+      if (pass !== pass2) { alert("Las contraseñas no coinciden"); return; }
+        // 🔹 Verificación de edad mínima (13 años)
+      const hoy = new Date();
+      const nacimiento = new Date(fecha);
+      let edad = hoy.getFullYear() - nacimiento.getFullYear();
+      const mes = hoy.getMonth() - nacimiento.getMonth();
+      if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
+        edad--;
+      }
+      if (edad < 13) {
+        alert("Debes tener al menos 13 años para registrarte.");
+        return;
+      }
+
+
+      try {
+        const { user } = await createUserWithEmailAndPassword(auth, email, pass);
+        await updateProfile(user, { displayName: `${nombre} ${apellido}` });
+
+        await setDoc(doc(db, "usuarios", user.uid), {
+          nombre, apellido, email, fechaNacimiento: fecha, genero,
+          creadoEn: serverTimestamp()
+        });
+
+        alert("Cuenta creada con éxito");
+        location.href = "../equilife/usuario.html";
+
+      } catch (err) {
+        if (err.code === "auth/email-already-in-use") {
+          const passwordConfirm = prompt("Este correo ya está registrado. Ingresa tu contraseña para iniciar sesión:");
+          if (passwordConfirm) {
+            try {
+              const { user } = await signInWithEmailAndPassword(auth, email, passwordConfirm);
+              alert("Bienvenido de nuevo, " + (user.displayName || user.email));
+              location.href = "../equilife/usuario.html";
+            } catch (loginErr) {
+              alert("Contraseña incorrecta: " + loginErr.message);
+            }
+          }
+        } else {
+          alert("Error: " + err.message);
+        }
+      }
+    });
+
+    // Registro/Login con Google
+    const btnGoogle = document.querySelector(".oauth-btn.google");
+    btnGoogle.addEventListener("click", async (e) => {
+      e.preventDefault();
+      try {
+        const provider = new GoogleAuthProvider();
+        const { user } = await signInWithPopup(auth, provider);
+
+        const userRef = doc(db, "usuarios", user.uid);
+        const snap = await getDoc(userRef);
+
+        if (!snap.exists()) {
+          await setDoc(userRef, {
+            nombre: user.displayName?.split(" ")[0] || "",
+            apellido: user.displayName?.split(" ").slice(1).join(" ") || "",
+            email: user.email,
+            creadoEn: serverTimestamp()
+          });
+          alert("Cuenta creada con Google con éxito");
+        } else {
+          alert("Bienvenido de nuevo, " + (user.displayName || user.email));
+        }
+
+        location.href = "../equilife/usuario.html";
+
+      } catch (err) {
+        alert("Error con Google: " + err.message);
+      }
+    });
+  </script>
+
+</body>
+</html>

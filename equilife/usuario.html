@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Equilife - Bienestar mental</title>
+        <!-- Descripción para buscadores (SEO) -->
+        <meta name="description" content="Herramientas para gestionar el estrés, monitorear tu estado de ánimo y mejorar tu bienestar emocional." />
+        <link rel="icon" href="../image/logo.png" type="image" />
+         <!-- Fuente Inter -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+        <!-- Estilos -->
+        <link rel="stylesheet" href="usuario.css?v=2">
+    </head>
+    <body class="bg-fondo">
+        <!-- NAV -->
+        <header class="nav">
+            <div class="container nav-inner">
+                <a class="brand" href="../equilife/usuario.html">Equilife</a>
+                <button class="nav-toggle" aria-label="Abrir menú" onclick="document.body.classList.toggle('menu-open')">☰</button>
+                <nav class="menu">
+                    <a href="seguimiento.html">Seguimiento</a>
+                    <a href="rutina.html">Mi rutina</a>
+                    <a href="recursos.html">Recursos</a>
+                    <a href="resumen.html">Resumen</a>
+                    <a class="btn btn--light" href="../registro/logout.html">Cerrar sesión</a>
+                </nav>
+            </div>
+        </header>
+        <!-- BIENVENIDA -->
+        <section class="section">
+            <div class="container">
+                <h1>¡Hola de nuevo! 💖</h1>
+                <div class="consejo">“<?= $frase ?>”</div>
+                <p>Nos alegra verte aquí. ¿Qué deseas hacer hoy para mejorar tu bienestar?</p>
+            </div>
+        </section>
+        <!-- CARDS -->
+        <section class="section">
+            <div class="container cards-grid">
+                <div class="card resaltar" data-id="seguimiento">
+                    <h2>📊 Seguimiento emocional</h2>
+                    <p>Registra cómo te sientes día a día y analiza tu progreso.</p>
+                </div>
+                <div class="card" data-id="rutina">
+                    <h2>📝 Mi rutina</h2>
+                    <p>Gestiona hábitos diarios, recordatorios y metas.</p>
+                </div>
+                <div class="card" data-id="relajacion">
+                    <h2>🧘 Recursos de relajación</h2>
+                    <p>Ejercicios de respiración, meditación y más.</p>
+                </div>
+                <div class="card" data-id="resumen">
+                    <h2>📈 Resumen semanal</h2>
+                    <p>Visualiza tu progreso emocional y recibe recomendaciones personalizadas.</p>
+                </div>
+            </div>
+        </section>
+        <!-- CHATBOT -->
+        <section class="section chatbot-area">
+            <div class="container">
+                <h2 class="chatbot-title">¿Necesitas hablar con alguien?</h2>
+                <p>Consulta nuestro asistente virtual para consejos inmediatos o simplemente para desahogarte. 🧠💬</p>
+                <button id="abrir-chatbot" class="btn btn--chat">Hablar con el chatbot</button>
+            </div>
+        </section>
+        <!-- FOOTER -->
+        <hr class="footer-divider" />
+        <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+            <nav class="footer-links">
+                <a href="./footer/acerca.html">Acerca de</a>
+                <a href="./footer/contacto.html">Contacto</a>
+                <a href="./footer/terminos.html" data-open-terms>Términos y Condiciones</a>
+                <a href="./footer/priv.html">Privacidad</a>
+            </nav>
+            <small>©2025 Equilife. Todos los derechos reservados.</small>
+            </div>
+
+            <div class="footer-social">
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+                <div class="social-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22.675 0h-21.35A1.33 1.33 0 0 0 0 1.326v21.348C0 23.405.595 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.464.099 2.796.143v3.24l-1.919.001c-1.504 0-1.796.715-1.796 1.763v2.31h3.587l-.467 3.622h-3.12V24h6.116A1.326 1.326 0 0 0 24 22.674V1.326A1.326 1.326 0 0 0 22.675 0z"/>
+                </svg>
+                </div>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">
+                <div class="social-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M24 4.557a9.83 9.83 0 0 1-2.828.775A4.932 4.932 0 0 0 23.337 3.1a9.864 9.864 0 0 1-3.127 1.195A4.918 4.918 0 0 0 8.826 8.777 13.944 13.944 0 0 1 1.671 3.149a4.918 4.918 0 0 0 1.523 6.573A4.897 4.897 0 0 1 .96 9.1v.62A4.923 4.923 0 0 0 4.906 13.99a4.996 4.996 0 0 1-2.212.084 4.93 4.93 0 0 0 4.6 3.417A9.868 9.868 0 0 1 0 19.54 13.94 13.94 0 0 0 7.548 21.752C16.603 21.752 21.558 14.256 21.558 7.77c0-.213-.005-.425-.014-.636A10.012 10.012 0 0 0 24 4.557z"/>
+                </svg>
+                </div>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+                <div class="social-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm5 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm6-1a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                </svg>
+                </div>
+            </a>
+            </div>
+        </footer>
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="cerrarModal()">×</button>
+                <h2 id="modal-titulo">Título aquí</h2>
+                <p id="modal-descripcion">Descripción aquí</p>
+                <a id="modal-link" href="#" class="btn">Ir a la sección</a>
+            </div>
+        </div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { 
+  getAuth, 
+  onAuthStateChanged, 
+  signOut, 
+  deleteUser 
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import { 
+  getFirestore, 
+  doc, 
+  getDoc, 
+  updateDoc, 
+  deleteDoc 
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+// --- CONFIGURACIÓN FIREBASE ---
+const firebaseConfig = {
+  apiKey: "AIzaSyCTkIHwAd-Pyj6AEM9Hckyf7QpzqJuPqSQ",
+  authDomain: "equilife-66641.firebaseapp.com",
+  projectId: "equilife-66641",
+  storageBucket: "equilife-66641.appspot.com",
+  messagingSenderId: "672714055805",
+  appId: "1:672714055805:web:abc123def456ghi789"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// --- FRASES ---
+const frases_m = [
+  "Hoy es una nueva oportunidad para empezar con energía. 🌅",
+  "Despierta tu mente y tu cuerpo con intención.",
+  "Haz de este día un paso hacia tu bienestar."
+];
+const frases_t = [
+  "Sigue adelante, lo estás haciendo mejor de lo que crees. ☀️",
+  "Tu esfuerzo hoy construye tu tranquilidad de mañana.",
+  "Haz una pausa y respira: aún queda tiempo para ti."
+];
+const frases_n = [
+  "Respira profundo. Te mereces descansar y recargar. 🌙",
+  "Agradece lo que hiciste hoy, incluso si fue poco.",
+  "La calma también es un logro. Permítete descansar."
+];
+
+function obtenerFrase() {
+  const hora = new Date().getHours();
+  const diaDelAnio = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+  const frases = hora >= 5 && hora < 12 ? frases_m : hora < 19 ? frases_t : frases_n;
+  return frases[diaDelAnio % frases.length];
+}
+
+// --- AUTENTICACIÓN ---
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    location.href = "../registro/login.html";
+    return;
+  }
+
+  const ref = doc(db, "usuarios", user.uid);
+  const snap = await getDoc(ref);
+
+  let nombre = user.displayName || "Usuario";
+  if (snap.exists()) {
+    const data = snap.data();
+    nombre = data.nombre || nombre;
+    if (!data.genero || !data.fechaNacimiento) {
+      mostrarFormularioCompletar(user.uid);
+    }
+  } else {
+    mostrarFormularioCompletar(user.uid);
+  }
+
+  // Mostrar saludo y frase
+  document.querySelector("h1").textContent = `¡Hola de nuevo, ${nombre}! 💖`;
+  document.querySelector(".consejo").textContent = `“${obtenerFrase()}”`;
+});
+
+// --- CERRAR SESIÓN ---
+const btnLogout = document.querySelector("a[href='../registro/logout.php']");
+if (btnLogout) {
+  btnLogout.addEventListener("click", async (e) => {
+    e.preventDefault();
+    await signOut(auth);
+    location.href = "../index.html";
+  });
+}
+
+// --- FORMULARIO MODAL ---
+function mostrarFormularioCompletar(uid) {
+  const div = document.createElement("div");
+  div.innerHTML = `
+    <style>
+      /* Animación y estilos */
+      @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      .perfil-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        animation: fadeIn 0.3s ease-out;
+      }
+      .perfil-card {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 1rem;
+        max-width: 420px;
+        width: 90%;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        text-align: center;
+        animation: fadeIn 0.4s ease-in;
+      }
+      .perfil-card h2 {
+        margin-bottom: 1rem;
+        color: #333;
+      }
+      .perfil-card label {
+        display: block;
+        margin: 0.8rem 0;
+        font-weight: 500;
+        color: #333;
+      }
+      .perfil-card input, .perfil-card select {
+        width: 100%;
+        padding: 0.5rem;
+        margin-top: 0.4rem;
+        border: 1px solid #ccc;
+        border-radius: 0.4rem;
+      }
+      .perfil-card button {
+        margin-top: 1rem;
+        width: 100%;
+        padding: 0.7rem;
+        border: none;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        color: #fff;
+        font-weight: 600;
+        background: linear-gradient(90deg,#4caf50,#45a1ff);
+      }
+      .perfil-card button.cancelar {
+        background: linear-gradient(90deg,#f44336,#c62828);
+      }
+      .perfil-card a {
+        color: #4a7ee8;
+        text-decoration: none;
+      }
+      /* Modal Términos */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 100000;
+      }
+      .modal[aria-hidden="false"] {
+        display: flex;
+      }
+      .modal-card {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        max-width: 600px;
+        width: 90%;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        animation: fadeIn 0.3s ease-out;
+      }
+      .modal-card .close {
+        background: none;
+        border: none;
+        font-size: 1.3rem;
+        float: right;
+        cursor: pointer;
+      }
+    </style>
+
+    <!-- Modal principal -->
+    <div id="completarPerfil" class="perfil-modal">
+      <div class="perfil-card">
+        <h2>Completa tu perfil 🌱</h2>
+        <form id="formPerfil">
+          <label>Género:
+            <select id="genero" required>
+              <option value="">Selecciona...</option>
+              <option value="Femenino">Femenino</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+            </select>
+          </label>
+
+          <label>Fecha de nacimiento:
+            <input type="date" id="fecha" required>
+          </label>
+
+          <label style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;">
+            <input type="checkbox" id="aceptarTerminos">
+            <span>Acepto los 
+              <a href="#" id="abrirTerminos">Términos y Condiciones</a>
+            </span>
+          </label>
+
+          <button type="submit">Guardar</button>
+          <button type="button" class="cancelar" id="btnCancelar">Cancelar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal de Términos -->
+    <div id="modal-terminos" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <button class="close" aria-label="Cerrar">×</button>
+        <h2>Términos y Condiciones</h2>
+        <div class="modal-body" style="max-height: 50vh; overflow-y: auto; padding-right: 1rem;">
+          <p>Gracias por utilizar Equilife. Al acceder a nuestra plataforma, aceptas los siguientes términos:</p>
+          <ul>
+            <li>🔐 Tu información personal se usa únicamente para personalizar tu experiencia de bienestar.</li>
+            <li>📊 Esta plataforma está en fase demo. Los datos no se almacenan en servidores reales.</li>
+            <li>🧠 Los recursos no sustituyen atención profesional. Para casos clínicos, consulta a un especialista.</li>
+            <li>📱 Equilife puede utilizar notificaciones, recordatorios o interacciones según tu configuración.</li>
+            <li>🎓 Este proyecto fue desarrollado con fines académicos como parte de un seminario profesional.</li>
+          </ul>
+          <p>Para más información, puedes escribirnos a 
+            <a href="mailto:equilife@soporte.com">equilife@soporte.com</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(div);
+
+  // === FORMULARIO ===
+  const form = document.getElementById("formPerfil");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const genero = document.getElementById("genero").value;
+    const fecha = document.getElementById("fecha").value;
+    const acepta = document.getElementById("aceptarTerminos").checked;
+
+    // Si no acepta términos
+    if (!acepta) {
+      alert("Debes aceptar los Términos y Condiciones. Tu cuenta será eliminada.");
+      try {
+        await deleteDoc(doc(db, "usuarios", uid));
+        await signOut(auth);
+        location.href = "../index.html";
+      } catch (err) {
+        alert("Error eliminando datos: " + err.message);
+      }
+      return;
+    }
+
+    // Verificación de edad mínima
+    const hoy = new Date();
+    const nacimiento = new Date(fecha);
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+    const mes = hoy.getMonth() - nacimiento.getMonth();
+    if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) edad--;
+
+    if (edad < 13) {
+      alert("Debes tener al menos 13 años. Tu cuenta será cerrada.");
+      try {
+        await deleteDoc(doc(db, "usuarios", uid));
+        await signOut(auth);
+        location.href = "../index.html";
+      } catch (err) {
+        alert("Error al cerrar cuenta: " + err.message);
+      }
+      return;
+    }
+
+    // Guardar datos válidos
+    try {
+      await updateDoc(doc(db, "usuarios", uid), {
+        genero,
+        fechaNacimiento: fecha,
+        edad,
+        cumpleanosDia: nacimiento.getDate(),
+        terminosAceptados: true,
+        actualizadoEn: new Date()
+      });
+      alert("Perfil completado con éxito. 🎉");
+      document.getElementById("completarPerfil").remove();
+    } catch (err) {
+      alert("Error al guardar: " + err.message);
+    }
+  });
+
+  // === BOTÓN CANCELAR ===
+  document.getElementById("btnCancelar").addEventListener("click", async () => {
+    const confirmar = confirm("¿Seguro que quieres cancelar? Esto eliminará tu cuenta.");
+    if (!confirmar) return;
+    try {
+      await deleteDoc(doc(db, "usuarios", uid));
+      await signOut(auth);
+      alert("Cuenta eliminada correctamente.");
+      location.href = "../index.html";
+    } catch (err) {
+      alert("Error al cancelar: " + err.message);
+    }
+  });
+
+  // === MODAL DE TÉRMINOS ===
+  const modal = document.getElementById("modal-terminos");
+  const abrir = document.getElementById("abrirTerminos");
+  const cerrar = modal.querySelector(".close");
+
+  abrir.addEventListener("click", (e) => {
+    e.preventDefault();
+    modal.setAttribute("aria-hidden", "false");
+  });
+
+  cerrar.addEventListener("click", () => {
+    modal.setAttribute("aria-hidden", "true");
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.setAttribute("aria-hidden", "true");
+    }
+  });
+}
+
+</script>
+
+        <script>
+        function setupVoiceflow() {
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = 'https://cdn.voiceflow.com/widget/bundle.mjs';
+            script.onload = () => {
+                window.voiceflow?.chat?.load({
+                    verify: { projectID: '6730bdaa905199c9a7d57847' },
+                    url: 'https://general-runtime.voiceflow.com',
+                    versionID: 'production'
+                });
+                document.getElementById('abrir-chatbot')?.addEventListener('click', e => {
+                    e.preventDefault();
+                    window.voiceflow?.chat?.open?.();
+                });
+            };
+            document.head.appendChild(script);
+        }
+        // Ejecutar la función al cargar la página
+        setupVoiceflow();
+        </script>
+    </body>
+</html>

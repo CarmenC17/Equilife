@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Equilife — Cerrar sesión</title>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTkIHwAd-Pyj6AEM9Hckyf7QpzqJuPqSQ",
+      authDomain: "equilife-66641.firebaseapp.com",
+      projectId: "equilife-66641",
+      storageBucket: "equilife-66641.appspot.com",
+      messagingSenderId: "672714055805",
+      appId: "1:672714055805:web:abc123def456ghi789"
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Cerrar sesión y redirigir
+    signOut(auth).then(() => {
+      // 🔹 Si quieres limpiar también localStorage
+      localStorage.clear();
+
+      window.location.href = "../index.html";
+    }).catch((err) => {
+      alert("Error al cerrar sesión: " + err.message);
+      window.location.href = "../index.html";
+    });
+  </script>
+</head>
+<body>
+  <p>Cerrando sesión...</p>
+</body>
+</html>
